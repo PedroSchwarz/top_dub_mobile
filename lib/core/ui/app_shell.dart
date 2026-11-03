@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/ui/breakpoints.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
@@ -19,9 +20,12 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final palette = context.palette;
     final destinations = [
-      (icon: Icons.apartment_outlined, selected: Icons.apartment, label: l10n.navRentals),
-      (icon: Icons.work_outline, selected: Icons.work, label: l10n.navJobs),
+      (icon: Icons.apartment_outlined, selected: Icons.apartment_rounded, label: l10n.navRentals),
+      (icon: Icons.work_outline_rounded, selected: Icons.work_rounded, label: l10n.navJobs),
+      (icon: Icons.newspaper_outlined, selected: Icons.newspaper_rounded, label: l10n.navNews),
+      (icon: Icons.explore_outlined, selected: Icons.explore_rounded, label: l10n.navPlaces),
     ];
 
     return LayoutBuilder(
@@ -29,13 +33,18 @@ class AppShell extends StatelessWidget {
         if (constraints.maxWidth < Breakpoints.medium) {
           return Scaffold(
             body: navigationShell,
-            bottomNavigationBar: NavigationBar(
-              selectedIndex: navigationShell.currentIndex,
-              onDestinationSelected: _goBranch,
-              destinations: [
-                for (final d in destinations)
-                  NavigationDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: d.label),
-              ],
+            bottomNavigationBar: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: palette.border)),
+              ),
+              child: NavigationBar(
+                selectedIndex: navigationShell.currentIndex,
+                onDestinationSelected: _goBranch,
+                destinations: [
+                  for (final d in destinations)
+                    NavigationDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: d.label),
+                ],
+              ),
             ),
           );
         }
@@ -49,13 +58,11 @@ class AppShell extends StatelessWidget {
                   selectedIndex: navigationShell.currentIndex,
                   onDestinationSelected: _goBranch,
                   extended: extended,
+                  minExtendedWidth: 220,
                   labelType: extended ? NavigationRailLabelType.none : NavigationRailLabelType.all,
                   leading: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Semantics(
-                      header: true,
-                      child: Text(l10n.appTitle, style: Theme.of(context).textTheme.titleMedium),
-                    ),
+                    padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.xxl),
+                    child: _Brand(extended: extended, title: l10n.appTitle),
                   ),
                   destinations: [
                     for (final d in destinations)
@@ -73,6 +80,48 @@ class AppShell extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Monogram + wordmark at the top of the rail.
+class _Brand extends StatelessWidget {
+  const _Brand({required this.extended, required this.title});
+
+  final bool extended;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final mark = ExcludeSemantics(
+      child: Container(
+        width: AppSizes.avatar,
+        height: AppSizes.avatar,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(AppRadii.md)),
+        child: Text('TD', style: context.textStyles.titleSmall?.copyWith(color: colors.onPrimary, letterSpacing: -0.3)),
+      ),
+    );
+    return Semantics(
+      header: true,
+      label: title,
+      child: extended
+          ? SizedBox(
+              width: 220 - AppSpacing.xxl,
+              child: Row(
+                children: [
+                  mark,
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: ExcludeSemantics(
+                      child: Text(title, style: context.textStyles.titleMedium, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : mark,
     );
   }
 }

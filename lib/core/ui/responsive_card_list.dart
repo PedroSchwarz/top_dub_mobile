@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 
 /// A lazily built list that lays cards out in as many columns as fit [maxItemWidth].
 ///
@@ -12,8 +13,8 @@ class ResponsiveCardList extends StatelessWidget {
     required this.itemBuilder,
     this.header,
     this.maxItemWidth = 440,
-    this.spacing = 12,
-    this.padding = const EdgeInsets.all(16),
+    this.spacing = AppSpacing.lg,
+    this.padding = const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.xl, AppSpacing.lg, AppSpacing.xxxl),
     super.key,
   });
 
@@ -38,7 +39,10 @@ class ResponsiveCardList extends StatelessWidget {
           itemCount: rows + offset,
           itemBuilder: (context, index) {
             if (header != null && index == 0) {
-              return Padding(padding: EdgeInsets.only(bottom: spacing), child: header);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+                child: header,
+              );
             }
             final row = index - offset;
             final start = row * columns;
@@ -49,9 +53,7 @@ class ResponsiveCardList extends StatelessWidget {
                 children: [
                   for (var c = 0; c < columns; c++) ...[
                     if (c > 0) SizedBox(width: spacing),
-                    Expanded(
-                      child: start + c < itemCount ? itemBuilder(context, start + c) : const SizedBox.shrink(),
-                    ),
+                    Expanded(child: start + c < itemCount ? itemBuilder(context, start + c) : const SizedBox.shrink()),
                   ],
                 ],
               ),

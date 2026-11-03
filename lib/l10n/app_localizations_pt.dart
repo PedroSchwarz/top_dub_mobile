@@ -39,8 +39,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get resetFilters => 'Limpar';
 
   @override
-  String get failureNetwork =>
-      'Não foi possível acessar o backend top_dub. Ele está rodando?';
+  String get failureNetwork => 'Não foi possível acessar o backend top_dub. Ele está rodando?';
 
   @override
   String get failureTimeout => 'A busca demorou demais. Tente menos páginas.';
@@ -49,8 +48,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get failureBadRequest => 'O backend rejeitou estes filtros.';
 
   @override
-  String get failureUpstream =>
-      'Não foi possível ler o site de anúncios agora.';
+  String get failureUpstream => 'Não foi possível ler o site de anúncios agora.';
 
   @override
   String get failureServer => 'O backend encontrou um erro.';
@@ -134,12 +132,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String baths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count banheiros',
-      one: '1 banheiro',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count banheiros', one: '1 banheiro');
     return '$_temp0';
   }
 
@@ -192,19 +185,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get componentPerks => 'Extras';
 
   @override
-  String get componentValueHelp =>
-      'Aluguel comparado à mediana para o mesmo número de quartos.';
+  String get componentValueHelp => 'Aluguel comparado à mediana para o mesmo número de quartos.';
 
   @override
-  String get componentLocationHelp =>
-      'Distância até o seu destino mais paradas de Luas, DART e ônibus próximas.';
+  String get componentLocationHelp => 'Distância até o seu destino mais paradas de Luas, DART e ônibus próximas.';
 
   @override
   String get componentReviewsHelp => 'Nota do Google da imobiliária.';
 
   @override
-  String get componentPerksHelp =>
-      'Vaga, varanda, contas incluídas e outros extras, mais a classificação BER.';
+  String get componentPerksHelp => 'Vaga, varanda, contas incluídas e outros extras, mais a classificação BER.';
 
   @override
   String get noData => 'Sem dados';
@@ -220,8 +210,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get detailNotFound =>
-      'Este anúncio não está nos resultados atuais. Faça uma busca primeiro.';
+  String get detailNotFound => 'Este anúncio não está nos resultados atuais. Faça uma busca primeiro.';
 
   @override
   String get backToRentals => 'Voltar para aluguéis';
@@ -291,8 +280,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commuteTarget => 'Deslocamento até';
 
   @override
-  String get commuteTargetHelper =>
-      'ex.: Grand Canal Dock. Padrão: O\'Connell Bridge.';
+  String get commuteTargetHelper => 'ex.: Grand Canal Dock. Padrão: O\'Connell Bridge.';
 
   @override
   String get minRent => 'Aluguel mín. (€/mês)';
@@ -348,22 +336,19 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get pagesHelp =>
-      '20 anúncios por página. Mais páginas melhoram as medianas, mas demoram mais.';
+  String get pagesHelp => '20 anúncios por página. Mais páginas melhoram as medianas, mas demoram mais.';
 
   @override
   String get readFullListings => 'Ler anúncios completos';
 
   @override
-  String get readFullListingsHelp =>
-      'Necessário para detectar extras. Mais lento.';
+  String get readFullListingsHelp => 'Necessário para detectar extras. Mais lento.';
 
   @override
   String get scoreTransit => 'Pontuar transporte público';
 
   @override
-  String get scoreTransitHelp =>
-      'Conta paradas de Luas, DART e ônibus via OpenStreetMap.';
+  String get scoreTransitHelp => 'Conta paradas de Luas, DART e ônibus via OpenStreetMap.';
 
   @override
   String get perkParking => 'Vaga de garagem';
@@ -426,8 +411,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get jobsLoading => 'Buscando vagas…';
 
   @override
-  String get jobsEmpty =>
-      'Nenhuma vaga encontrada. Tente menos filtros ou busque nos outros sites acima.';
+  String get jobsEmpty => 'Nenhuma vaga encontrada. Tente menos filtros ou busque nos outros sites acima.';
 
   @override
   String jobsSummary(int count) {
@@ -545,8 +529,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get excludeWords => 'Excluir palavras do título';
 
   @override
-  String get excludeWordsHelper =>
-      'Separadas por vírgula, ex.: lead, principal';
+  String get excludeWordsHelper => 'Separadas por vírgula, ex.: lead, principal';
 
   @override
   String jobPostedOn(String date) {
@@ -555,4 +538,169 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get openJob => 'Abre no navegador';
+
+  @override
+  String get themeTooltip => 'Aparência';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Escuro';
+
+  @override
+  String get navNews => 'Notícias';
+
+  @override
+  String get navPlaces => 'Lugares';
+
+  @override
+  String get newsTitle => 'Notícias da Irlanda';
+
+  @override
+  String get newsScopeLabel => 'Região';
+
+  @override
+  String get newsScopeIreland => 'Toda a Irlanda';
+
+  @override
+  String get newsScopeDublin => 'Dublin';
+
+  @override
+  String get newsFilterLabel => 'Filtrar manchetes';
+
+  @override
+  String get newsClearFilter => 'Limpar filtro';
+
+  @override
+  String get newsRefresh => 'Atualizar';
+
+  @override
+  String get newsLoading => 'Carregando as últimas manchetes…';
+
+  @override
+  String newsSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notícias, mais recentes primeiro',
+      one: '1 notícia, mais recentes primeiro',
+      zero: 'Nenhuma notícia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsEmpty => 'Nenhuma notícia encontrada. Tente outro filtro ou região.';
+
+  @override
+  String newsMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Há $count min',
+      one: 'Há 1 min',
+      zero: 'Agora mesmo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Há $count horas', one: 'Há 1 hora');
+    return '$_temp0';
+  }
+
+  @override
+  String get newsOpenStory => 'Abre a notícia completa no navegador';
+
+  @override
+  String get placesTitle => 'Lugares para visitar';
+
+  @override
+  String get placesRegionLabel => 'Região';
+
+  @override
+  String get placesRegionDublin => 'Dublin';
+
+  @override
+  String get placesRegionIreland => 'Toda a Irlanda';
+
+  @override
+  String get placesCategoryLabel => 'Categoria';
+
+  @override
+  String get placesCategoryAll => 'Todos';
+
+  @override
+  String get placesCategoryHistory => 'História';
+
+  @override
+  String get placesCategoryMuseum => 'Museus';
+
+  @override
+  String get placesCategoryNature => 'Natureza';
+
+  @override
+  String get placesCategoryLandmark => 'Pontos turísticos';
+
+  @override
+  String get placesCategoryExperience => 'Experiências';
+
+  @override
+  String get placesLoading => 'Buscando os melhores lugares…';
+
+  @override
+  String placesSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lugares, mais famosos primeiro',
+      one: '1 lugar, mais famosos primeiro',
+      zero: 'Nenhum lugar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placesEmpty => 'Ainda não há lugares nesta categoria.';
+
+  @override
+  String placesDistance(String km) {
+    return 'A $km km do centro';
+  }
+
+  @override
+  String placesLanguages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Na Wikipédia em $count idiomas',
+      one: 'Na Wikipédia em 1 idioma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placesReadMore => 'Saiba mais';
+
+  @override
+  String placesReadMoreAbout(String name) {
+    return 'Saiba mais sobre $name na Wikipédia';
+  }
+
+  @override
+  String get placesMap => 'Mapa';
+
+  @override
+  String placesMapOf(String name) {
+    return 'Mostrar $name no mapa';
+  }
+
+  @override
+  String get placesAttribution =>
+      'Ordenados por quantas edições da Wikipédia cobrem cada lugar. Resumos e fotos da Wikipédia (CC BY-SA).';
 }

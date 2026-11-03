@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:top_dub/core/ui/app_theme.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
 extension PumpApp on WidgetTester {
@@ -34,7 +34,14 @@ extension PumpApp on WidgetTester {
         ),
         // Centered: tap-target guidelines skip nodes touching the screen edge.
         home: center
-            ? Scaffold(body: Center(child: SizedBox(width: size.width - 40, child: SingleChildScrollView(child: child))))
+            ? Scaffold(
+                body: Center(
+                  child: SizedBox(
+                    width: size.width - 40,
+                    child: SingleChildScrollView(child: child),
+                  ),
+                ),
+              )
             : child,
       ),
     );

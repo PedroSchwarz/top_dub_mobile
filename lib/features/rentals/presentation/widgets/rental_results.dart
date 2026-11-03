@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/errors/app_failure.dart';
 import 'package:top_dub/core/search_status.dart';
 import 'package:top_dub/core/ui/l10n_extensions.dart';
@@ -61,8 +62,8 @@ class RentalResults extends StatelessWidget {
       children: [
         // Reserve the bar's height so results don't jump when it appears.
         SizedBox(
-          height: 4,
-          child: loading ? LinearProgressIndicator(semanticsLabel: l10n.rentalsUpdating) : null,
+          height: 2,
+          child: loading ? LinearProgressIndicator(minHeight: 2, semanticsLabel: l10n.rentalsUpdating) : null,
         ),
         Expanded(
           child: ResponsiveCardList(
@@ -87,32 +88,56 @@ class _ResultsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final palette = context.palette;
+    final info = palette.tone(Tone.info);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Semantics(
           header: true,
-          child: Text(
-            l10n.rentalsSummary(result.returned, result.totalScraped),
-            style: theme.textTheme.titleMedium,
-          ),
+          child: Text(l10n.rentalsSummary(result.returned, result.totalScraped), style: context.textStyles.titleMedium),
         ),
-        if (result.notes.isNotEmpty)
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            leading: const Icon(Icons.info_outline),
-            title: Text(l10n.notesTitle),
-            children: [
-              for (final note in result.notes)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  leading: const ExcludeSemantics(child: Icon(Icons.chevron_right)),
-                  title: Text(note),
-                ),
-            ],
+        if (result.notes.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: palette.surfaceRaised,
+              borderRadius: BorderRadius.circular(AppRadii.md),
+              border: Border.all(color: palette.border),
+            ),
+            child: ExpansionTile(
+              tilePadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              childrenPadding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
+              leading: Icon(Icons.info_outline_rounded, color: info.solid, size: AppSizes.iconMd),
+              title: Text(l10n.notesTitle, style: context.textStyles.labelLarge),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final note in result.notes)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ExcludeSemantics(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 7, right: AppSpacing.sm),
+                            child: Container(
+                              width: 4,
+                              height: 4,
+                              decoration: BoxDecoration(color: palette.textMuted, shape: BoxShape.circle),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(note, style: context.textStyles.bodySmall?.copyWith(color: palette.textMuted)),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
+        ],
       ],
     );
   }

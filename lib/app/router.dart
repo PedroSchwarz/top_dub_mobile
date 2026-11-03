@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:top_dub/core/ui/app_shell.dart';
 import 'package:top_dub/core/ui/status_views.dart';
 import 'package:top_dub/features/jobs/presentation/view/jobs_page.dart';
+import 'package:top_dub/features/news/presentation/view/news_page.dart';
+import 'package:top_dub/features/places/presentation/view/places_page.dart';
 import 'package:top_dub/features/rentals/presentation/view/rental_detail_page.dart';
 import 'package:top_dub/features/rentals/presentation/view/rentals_page.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
@@ -33,8 +35,14 @@ GoRouter createRouter() => GoRouter(
           ],
         ),
         StatefulShellBranch(
+          routes: [GoRoute(name: JobsPage.routeName, path: JobsPage.routePath, builder: (_, _) => const JobsPage())],
+        ),
+        StatefulShellBranch(
+          routes: [GoRoute(name: NewsPage.routeName, path: NewsPage.routePath, builder: (_, _) => const NewsPage())],
+        ),
+        StatefulShellBranch(
           routes: [
-            GoRoute(name: JobsPage.routeName, path: JobsPage.routePath, builder: (_, _) => const JobsPage()),
+            GoRoute(name: PlacesPage.routeName, path: PlacesPage.routePath, builder: (_, _) => const PlacesPage()),
           ],
         ),
       ],

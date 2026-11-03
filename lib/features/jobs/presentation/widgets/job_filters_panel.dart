@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/ui/form_layout.dart';
 import 'package:top_dub/features/jobs/data/job_filters.dart';
 import 'package:top_dub/features/jobs/presentation/widgets/job_labels.dart';
@@ -93,43 +94,47 @@ class _JobFiltersPanelState extends State<JobFiltersPanel> {
     required void Function(T, bool) onSelected,
     required String Function(T) label,
   }) => Wrap(
-    spacing: 8,
-    runSpacing: 8,
+    spacing: AppSpacing.sm,
+    runSpacing: AppSpacing.none, // chips already pad to a 48dp tap target
     children: [
       for (final v in values)
-        FilterChip(label: Text(label(v)), selected: isSelected(v), onSelected: (on) => setState(() => onSelected(v, on))),
+        FilterChip(
+          label: Text(label(v)),
+          selected: isSelected(v),
+          onSelected: (on) => setState(() => onSelected(v, on)),
+        ),
     ],
   );
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
     String? intValidator(String? v) => parseOptionalInt(v ?? '').$2 ? null : l10n.invalidNumber;
 
     return Form(
       key: _formKey,
-      child: ListView(
-        controller: widget.scrollController,
-        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomInset),
+      child: FiltersLayout(
+        title: l10n.filtersTitle,
+        scrollController: widget.scrollController,
+        actions: [
+          TextButton(onPressed: _reset, child: Text(l10n.resetFilters)),
+          FilledButton.icon(onPressed: _submit, icon: const Icon(Icons.search_rounded), label: Text(l10n.search)),
+        ],
         children: [
-          Semantics(header: true, child: Text(l10n.filtersTitle, style: theme.textTheme.titleLarge)),
-          const SizedBox(height: 16),
           TextFormField(
             controller: _query,
             autofocus: widget.autofocus,
             decoration: InputDecoration(
               labelText: l10n.jobKeywords,
               helperText: l10n.jobKeywordsHelper,
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(Icons.search_rounded),
             ),
             textInputAction: TextInputAction.search,
             onFieldSubmitted: (_) => _submit(),
             validator: (v) => (v ?? '').trim().isEmpty ? l10n.jobKeywordsRequired : null,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.lg),
           TextFormField(
             controller: _location,
             decoration: InputDecoration(labelText: l10n.jobLocation, prefixIcon: const Icon(Icons.place_outlined)),
@@ -145,13 +150,14 @@ class _JobFiltersPanelState extends State<JobFiltersPanel> {
           ),
           SectionHeader(l10n.postedTitle),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.none, // chips already pad to a 48dp tap target
             children: [
               for (final p in <PostedWithin?>[null, ...PostedWithin.values])
                 ChoiceChip(
                   label: Text(p.label(l10n)),
                   selected: _posted == p,
+                  showCheckmark: false,
                   onSelected: (_) => setState(() => _posted = p),
                 ),
             ],
@@ -170,7 +176,7 @@ class _JobFiltersPanelState extends State<JobFiltersPanel> {
             onSelected: (v, on) => on ? _jobType.add(v) : _jobType.remove(v),
             label: (v) => v.label(l10n),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.xxl),
           ResponsiveFieldPair(
             first: TextFormField(
               controller: _salary,
@@ -189,7 +195,7 @@ class _JobFiltersPanelState extends State<JobFiltersPanel> {
               validator: intValidator,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.md),
           TextFormField(
             controller: _exclude,
             decoration: InputDecoration(
@@ -199,7 +205,7 @@ class _JobFiltersPanelState extends State<JobFiltersPanel> {
             ),
             textInputAction: TextInputAction.done,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.lg),
           LabeledSlider(
             label: l10n.pagesToScrape(_pages),
             valueText: '$_pages',
@@ -208,17 +214,6 @@ class _JobFiltersPanelState extends State<JobFiltersPanel> {
             max: 5,
             divisions: 4,
             onChanged: (v) => setState(() => _pages = v.round()),
-          ),
-          const SizedBox(height: 16),
-          OverflowBar(
-            alignment: MainAxisAlignment.end,
-            spacing: 8,
-            overflowSpacing: 8,
-            overflowAlignment: OverflowBarAlignment.end,
-            children: [
-              TextButton(onPressed: _reset, child: Text(l10n.resetFilters)),
-              FilledButton.icon(onPressed: _submit, icon: const Icon(Icons.search), label: Text(l10n.search)),
-            ],
           ),
         ],
       ),

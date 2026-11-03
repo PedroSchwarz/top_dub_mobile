@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:top_dub/app/di/locator.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/ui/open_url.dart';
 import 'package:top_dub/core/ui/status_views.dart';
 import 'package:top_dub/features/rentals/presentation/bloc/rental_detail_cubit.dart';
@@ -51,6 +52,10 @@ class _RentalDetailPageState extends State<RentalDetailPage> {
           },
           builder: (context, title) => Text(title ?? l10n.rentalsTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
+        actions: const [
+          ThemeModeButton(),
+          SizedBox(width: AppSpacing.sm),
+        ],
       ),
       body: BlocBuilder<RentalDetailCubit, RentalDetailState>(
         bloc: _cubit,

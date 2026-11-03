@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 
 /// Two fields side by side, stacked when the space (scaled by text size) is too narrow.
 /// Keeps forms usable at 200% text without overflow.
@@ -16,10 +17,20 @@ class ResponsiveFieldPair extends StatelessWidget {
         if (constraints.maxWidth / textScale >= 300) {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: first), const SizedBox(width: 12), Expanded(child: second)],
+            children: [
+              Expanded(child: first),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(child: second),
+            ],
           );
         }
-        return Column(children: [first, const SizedBox(height: 12), second]);
+        return Column(
+          children: [
+            first,
+            const SizedBox(height: AppSpacing.md),
+            second,
+          ],
+        );
       },
     );
   }
@@ -27,19 +38,88 @@ class ResponsiveFieldPair extends StatelessWidget {
 
 /// A section heading that screen readers expose as a header (jump-by-heading navigation).
 class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.text, {this.style, super.key});
+  const SectionHeader(this.text, {this.style, this.description, super.key});
 
   final String text;
   final TextStyle? style;
 
+  /// Optional muted line under the heading.
+  final String? description;
+
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 16, bottom: 8),
-    child: Semantics(
-      header: true,
-      child: Text(text, style: style ?? Theme.of(context).textTheme.titleSmall),
+    padding: const EdgeInsets.only(top: AppSpacing.xxl, bottom: AppSpacing.md),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(header: true, child: Text(text, style: style ?? context.textStyles.titleSmall)),
+        if (description != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(description!, style: context.textStyles.bodySmall?.copyWith(color: context.palette.textMuted)),
+        ],
+      ],
     ),
   );
+}
+
+/// Layout for a filters form: a title, a scrolling body and an action bar
+/// pinned to the bottom so "Search" is always one tap away.
+class FiltersLayout extends StatelessWidget {
+  const FiltersLayout({
+    required this.title,
+    required this.children,
+    required this.actions,
+    this.scrollController,
+    super.key,
+  });
+
+  final String title;
+  final List<Widget> children;
+  final List<Widget> actions;
+  final ScrollController? scrollController;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ListView(
+              controller: scrollController,
+              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.sm, AppSpacing.xl, AppSpacing.xxl),
+              children: [
+                Semantics(header: true, child: Text(title, style: context.textStyles.headlineSmall)),
+                const SizedBox(height: AppSpacing.lg),
+                ...children,
+              ],
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: palette.border)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.md),
+                child: OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  spacing: AppSpacing.sm,
+                  overflowSpacing: AppSpacing.sm,
+                  overflowAlignment: OverflowBarAlignment.end,
+                  children: actions,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// A slider whose visible label is also its spoken name.
@@ -67,7 +147,7 @@ class LabeledSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final text = context.textStyles;
     // One node: the label text joins the slider, which keeps its increase/decrease actions.
     return MergeSemantics(
       child: Column(
@@ -76,8 +156,17 @@ class LabeledSlider extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(label, style: text.bodyMedium)),
-              const SizedBox(width: 8),
-              ExcludeSemantics(child: Text(valueText, style: text.labelLarge)),
+              const SizedBox(width: AppSpacing.sm),
+              ExcludeSemantics(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
+                  decoration: BoxDecoration(
+                    color: context.palette.surfaceSunken,
+                    borderRadius: BorderRadius.circular(AppRadii.xs + 2),
+                  ),
+                  child: Text(valueText, style: text.labelMedium.tabular),
+                ),
+              ),
             ],
           ),
           Slider(
@@ -89,7 +178,7 @@ class LabeledSlider extends StatelessWidget {
             semanticFormatterCallback: (_) => valueText,
             onChanged: onChanged,
           ),
-          if (helper != null) Text(helper!, style: text.bodySmall),
+          if (helper != null) Text(helper!, style: text.bodySmall?.copyWith(color: context.palette.textMuted)),
         ],
       ),
     );

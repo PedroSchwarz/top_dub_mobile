@@ -62,8 +62,7 @@ import 'app_localizations_pt.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('pt'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('pt')];
 
   /// App name
   ///
@@ -979,10 +973,249 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Opens in your browser'**
   String get openJob;
+
+  /// Tooltip of the light/dark mode menu
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get themeTooltip;
+
+  /// Follow the device appearance
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// Light appearance
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Dark appearance
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// Bottom/rail navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get navNews;
+
+  /// Bottom/rail navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get navPlaces;
+
+  /// News page title
+  ///
+  /// In en, this message translates to:
+  /// **'Irish news'**
+  String get newsTitle;
+
+  /// Semantics label of the news region selector
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get newsScopeLabel;
+
+  /// News region option
+  ///
+  /// In en, this message translates to:
+  /// **'All Ireland'**
+  String get newsScopeIreland;
+
+  /// News region option
+  ///
+  /// In en, this message translates to:
+  /// **'Dublin'**
+  String get newsScopeDublin;
+
+  /// Text field label
+  ///
+  /// In en, this message translates to:
+  /// **'Filter headlines'**
+  String get newsFilterLabel;
+
+  /// Tooltip of the clear button in the filter field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filter'**
+  String get newsClearFilter;
+
+  /// Tooltip of the refresh button
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get newsRefresh;
+
+  /// Loading status
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the latest headlines…'**
+  String get newsLoading;
+
+  /// Results header and announcement
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No stories} =1{1 story, newest first} other{{count} stories, newest first}}'**
+  String newsSummary(int count);
+
+  /// Empty results
+  ///
+  /// In en, this message translates to:
+  /// **'No stories match. Try another filter or region.'**
+  String get newsEmpty;
+
+  /// Relative publish time under an hour
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Just now} =1{1 min ago} other{{count} min ago}}'**
+  String newsMinutesAgo(int count);
+
+  /// Relative publish time under a day
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String newsHoursAgo(int count);
+
+  /// Semantics hint for a story card
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the full story in your browser'**
+  String get newsOpenStory;
+
+  /// Places page title
+  ///
+  /// In en, this message translates to:
+  /// **'Places to visit'**
+  String get placesTitle;
+
+  /// Semantics label of the places region selector
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get placesRegionLabel;
+
+  /// Places region option
+  ///
+  /// In en, this message translates to:
+  /// **'Dublin'**
+  String get placesRegionDublin;
+
+  /// Places region option
+  ///
+  /// In en, this message translates to:
+  /// **'All of Ireland'**
+  String get placesRegionIreland;
+
+  /// Section label above the category chips
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get placesCategoryLabel;
+
+  /// Category chip
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get placesCategoryAll;
+
+  /// Category chip and card label
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get placesCategoryHistory;
+
+  /// Category chip and card label
+  ///
+  /// In en, this message translates to:
+  /// **'Museums'**
+  String get placesCategoryMuseum;
+
+  /// Category chip and card label
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get placesCategoryNature;
+
+  /// Category chip and card label
+  ///
+  /// In en, this message translates to:
+  /// **'Landmarks'**
+  String get placesCategoryLandmark;
+
+  /// Category chip and card label
+  ///
+  /// In en, this message translates to:
+  /// **'Experiences'**
+  String get placesCategoryExperience;
+
+  /// Loading status
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the best places…'**
+  String get placesLoading;
+
+  /// Results header and announcement
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No places} =1{1 place, most famous first} other{{count} places, most famous first}}'**
+  String placesSummary(int count);
+
+  /// Empty results
+  ///
+  /// In en, this message translates to:
+  /// **'No places in this category yet.'**
+  String get placesEmpty;
+
+  /// Distance from O'Connell Bridge
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km from the city centre'**
+  String placesDistance(String km);
+
+  /// Popularity fact
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{On Wikipedia in 1 language} other{On Wikipedia in {count} languages}}'**
+  String placesLanguages(int count);
+
+  /// Button that opens the Wikipedia article
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get placesReadMore;
+
+  /// Semantics label of the Read more button
+  ///
+  /// In en, this message translates to:
+  /// **'Read more about {name} on Wikipedia'**
+  String placesReadMoreAbout(String name);
+
+  /// Button that opens the place on a map
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get placesMap;
+
+  /// Semantics label of the Map button
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name} on a map'**
+  String placesMapOf(String name);
+
+  /// Note under the places header
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by how many Wikipedia language editions cover each place. Summaries and photos from Wikipedia (CC BY-SA).'**
+  String get placesAttribution;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -991,8 +1224,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'pt'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'pt'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

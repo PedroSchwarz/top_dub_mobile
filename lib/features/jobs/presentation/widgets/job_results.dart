@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/errors/app_failure.dart';
 import 'package:top_dub/core/search_status.dart';
 import 'package:top_dub/core/ui/form_layout.dart';
@@ -58,7 +59,10 @@ class JobResults extends StatelessWidget {
     final loading = status == SearchStatus.loading;
     return Column(
       children: [
-        SizedBox(height: 4, child: loading ? LinearProgressIndicator(semanticsLabel: l10n.jobsLoading) : null),
+        SizedBox(
+          height: 2,
+          child: loading ? LinearProgressIndicator(minHeight: 2, semanticsLabel: l10n.jobsLoading) : null,
+        ),
         Expanded(
           child: ResponsiveCardList(
             maxItemWidth: 560,
@@ -84,41 +88,47 @@ class _JobsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final palette = context.palette;
+    final text = context.textStyles;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(header: true, child: Text(l10n.jobsSummary(result.total), style: theme.textTheme.titleMedium)),
+        Semantics(header: true, child: Text(l10n.jobsSummary(result.total), style: text.titleMedium)),
         if (result.sources.isNotEmpty) ...[
-          SectionHeader(l10n.sourcesTitle),
+          SectionHeader(l10n.sourcesTitle, style: text.labelLarge?.copyWith(color: palette.textMuted)),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.none, // chips already pad to a 48dp tap target
             children: [
               for (final MapEntry(:key, :value) in result.sources.entries)
                 // Icon + text: the status never relies on color alone.
-                Chip(
-                  avatar: Icon(switch (value) {
-                    _ when value.startsWith('ok') => Icons.check_circle_outline,
-                    _ when value.startsWith('skipped') => Icons.info_outline,
-                    _ => Icons.error_outline,
-                  }, size: 18),
-                  label: Text(l10n.sourceStatus(siteName(key), value)),
+                Builder(
+                  builder: (context) {
+                    final (icon, tone) = switch (value) {
+                      _ when value.startsWith('ok') => (Icons.check_circle_rounded, Tone.success),
+                      _ when value.startsWith('skipped') => (Icons.remove_circle_outline_rounded, Tone.neutral),
+                      _ => (Icons.error_rounded, Tone.danger),
+                    };
+                    return Chip(
+                      avatar: Icon(icon, size: AppSizes.iconSm, color: palette.tone(tone).solid),
+                      label: Text(l10n.sourceStatus(siteName(key), value)),
+                    );
+                  },
                 ),
             ],
           ),
         ],
         if (result.searchLinks.isNotEmpty) ...[
-          SectionHeader(l10n.searchElsewhere),
+          SectionHeader(l10n.searchElsewhere, style: text.labelLarge?.copyWith(color: palette.textMuted)),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.none, // chips already pad to a 48dp tap target
             children: [
               for (final MapEntry(:key, :value) in result.searchLinks.entries)
                 Tooltip(
                   message: l10n.searchOn(siteName(key)),
                   child: ActionChip(
-                    avatar: const Icon(Icons.open_in_new, size: 18),
+                    avatar: const Icon(Icons.arrow_outward_rounded, size: AppSizes.iconSm),
                     label: Text(siteName(key)),
                     onPressed: () => onOpenUrl(value),
                   ),
@@ -127,8 +137,8 @@ class _JobsHeader extends StatelessWidget {
           ),
         ],
         if (result.results.isEmpty) ...[
-          const SizedBox(height: 24),
-          Text(l10n.jobsEmpty, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: AppSpacing.xxl),
+          Text(l10n.jobsEmpty, style: text.bodyLarge?.copyWith(color: palette.textMuted)),
         ],
       ],
     );

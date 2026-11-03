@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/ui/form_layout.dart';
 import 'package:top_dub/features/rentals/data/rental_filters.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/rental_labels.dart';
@@ -7,12 +8,7 @@ import 'package:top_dub/l10n/app_localizations.dart';
 /// The rental search form. Holds a local draft and hands the finished
 /// [RentalFilters] to [onSubmitted]; it never talks to a bloc.
 class RentalFiltersPanel extends StatefulWidget {
-  const RentalFiltersPanel({
-    required this.initialFilters,
-    required this.onSubmitted,
-    this.scrollController,
-    super.key,
-  });
+  const RentalFiltersPanel({required this.initialFilters, required this.onSubmitted, this.scrollController, super.key});
 
   final RentalFilters initialFilters;
   final ValueChanged<RentalFilters> onSubmitted;
@@ -66,7 +62,8 @@ class _RentalFiltersPanelState extends State<RentalFiltersPanel> {
     super.dispose();
   }
 
-  String? _validateInt(String? raw, AppLocalizations l10n) => parseOptionalInt(raw ?? '').$2 ? null : l10n.invalidNumber;
+  String? _validateInt(String? raw, AppLocalizations l10n) =>
+      parseOptionalInt(raw ?? '').$2 ? null : l10n.invalidNumber;
 
   String? _validateMin(String? raw, TextEditingController max, AppLocalizations l10n) {
     final (minValue, ok) = parseOptionalInt(raw ?? '');
@@ -104,8 +101,6 @@ class _RentalFiltersPanelState extends State<RentalFiltersPanel> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
     TextFormField numberField(TextEditingController c, String label, FormFieldValidator<String> validator) =>
         TextFormField(
@@ -119,14 +114,24 @@ class _RentalFiltersPanelState extends State<RentalFiltersPanel> {
 
     String pct(double v) => l10n.percent((v * 100).round());
 
+    Widget weight(String label, double value, RankingWeights Function(double) update) => LabeledSlider(
+      label: label,
+      valueText: pct(value),
+      value: value,
+      divisions: 20,
+      onChanged: (v) => setState(() => _weights = update(v)),
+    );
+
     return Form(
       key: _formKey,
-      child: ListView(
-        controller: widget.scrollController,
-        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottomInset),
+      child: FiltersLayout(
+        title: l10n.filtersTitle,
+        scrollController: widget.scrollController,
+        actions: [
+          TextButton(onPressed: _reset, child: Text(l10n.resetFilters)),
+          FilledButton.icon(onPressed: _submit, icon: const Icon(Icons.search_rounded), label: Text(l10n.search)),
+        ],
         children: [
-          Semantics(header: true, child: Text(l10n.filtersTitle, style: theme.textTheme.titleLarge)),
-          const SizedBox(height: 16),
           TextFormField(
             controller: _target,
             decoration: InputDecoration(
@@ -138,33 +143,34 @@ class _RentalFiltersPanelState extends State<RentalFiltersPanel> {
             keyboardType: TextInputType.streetAddress,
             textInputAction: TextInputAction.next,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.lg),
           ResponsiveFieldPair(
             first: numberField(_minPrice, l10n.minRent, (v) => _validateMin(v, _maxPrice, l10n)),
             second: numberField(_maxPrice, l10n.maxRent, (v) => _validateInt(v, l10n)),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.md),
           ResponsiveFieldPair(
             first: numberField(_minBeds, l10n.minBeds, (v) => _validateMin(v, _maxBeds, l10n)),
             second: numberField(_maxBeds, l10n.maxBeds, (v) => _validateInt(v, l10n)),
           ),
           SectionHeader(l10n.propertyType),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.none, // chips already pad to a 48dp tap target
             children: [
               for (final type in <PropertyType?>[null, ...PropertyType.values])
                 ChoiceChip(
                   label: Text(type.label(l10n)),
                   selected: _propertyType == type,
+                  showCheckmark: false,
                   onSelected: (_) => setState(() => _propertyType = type),
                 ),
             ],
           ),
           SectionHeader(l10n.mustHaveTitle),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.none, // chips already pad to a 48dp tap target
             children: [
               for (final perk in Perk.values)
                 FilterChip(
@@ -174,37 +180,11 @@ class _RentalFiltersPanelState extends State<RentalFiltersPanel> {
                 ),
             ],
           ),
-          SectionHeader(l10n.weightsTitle),
-          Text(l10n.weightsHelp, style: theme.textTheme.bodySmall),
-          const SizedBox(height: 8),
-          LabeledSlider(
-            label: l10n.componentValue,
-            valueText: pct(_weights.value),
-            value: _weights.value,
-            divisions: 20,
-            onChanged: (v) => setState(() => _weights = _weights.copyWith(value: v)),
-          ),
-          LabeledSlider(
-            label: l10n.componentLocation,
-            valueText: pct(_weights.location),
-            value: _weights.location,
-            divisions: 20,
-            onChanged: (v) => setState(() => _weights = _weights.copyWith(location: v)),
-          ),
-          LabeledSlider(
-            label: l10n.componentReviews,
-            valueText: pct(_weights.reviews),
-            value: _weights.reviews,
-            divisions: 20,
-            onChanged: (v) => setState(() => _weights = _weights.copyWith(reviews: v)),
-          ),
-          LabeledSlider(
-            label: l10n.componentPerks,
-            valueText: pct(_weights.perks),
-            value: _weights.perks,
-            divisions: 20,
-            onChanged: (v) => setState(() => _weights = _weights.copyWith(perks: v)),
-          ),
+          SectionHeader(l10n.weightsTitle, description: l10n.weightsHelp),
+          weight(l10n.componentValue, _weights.value, (v) => _weights.copyWith(value: v)),
+          weight(l10n.componentLocation, _weights.location, (v) => _weights.copyWith(location: v)),
+          weight(l10n.componentReviews, _weights.reviews, (v) => _weights.copyWith(reviews: v)),
+          weight(l10n.componentPerks, _weights.perks, (v) => _weights.copyWith(perks: v)),
           SectionHeader(l10n.advancedTitle),
           LabeledSlider(
             label: l10n.pagesToScrape(_pages),
@@ -216,6 +196,7 @@ class _RentalFiltersPanelState extends State<RentalFiltersPanel> {
             divisions: 9,
             onChanged: (v) => setState(() => _pages = v.round()),
           ),
+          const SizedBox(height: AppSpacing.sm),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.readFullListings),
@@ -229,17 +210,6 @@ class _RentalFiltersPanelState extends State<RentalFiltersPanel> {
             subtitle: Text(l10n.scoreTransitHelp),
             value: _transit,
             onChanged: (v) => setState(() => _transit = v),
-          ),
-          const SizedBox(height: 16),
-          OverflowBar(
-            alignment: MainAxisAlignment.end,
-            spacing: 8,
-            overflowSpacing: 8,
-            overflowAlignment: OverflowBarAlignment.end,
-            children: [
-              TextButton(onPressed: _reset, child: Text(l10n.resetFilters)),
-              FilledButton.icon(onPressed: _submit, icon: const Icon(Icons.search), label: Text(l10n.search)),
-            ],
           ),
         ],
       ),

@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/features/rentals/data/rental_models.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/score_badge.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
@@ -14,8 +17,8 @@ List<_Component> _components(ScoreBreakdown b, AppLocalizations l10n) => [
 
 /// The four 0–1 components behind a listing's score.
 ///
-/// [dense] lays them out as small meters that wrap (cards); otherwise one row per
-/// component with an explanation (detail page).
+/// [dense] lays them out as a compact grid of small meters (cards); otherwise
+/// one row per component with an explanation (detail page).
 class ScoreBreakdownView extends StatelessWidget {
   const ScoreBreakdownView({required this.breakdown, this.dense = false, super.key});
 
@@ -27,15 +30,24 @@ class ScoreBreakdownView extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final components = _components(breakdown, l10n);
     if (dense) {
-      // Meter width grows with the text size (so labels fit at 200%), capped at the space available.
-      final scaledWidth = MediaQuery.textScalerOf(context).scale(120);
+      // Meters need room for their label; that need grows with the text size (200% safe).
+      final minWidth = MediaQuery.textScalerOf(context).scale(110);
+      const gap = AppSpacing.lg;
       return LayoutBuilder(
         builder: (context, constraints) {
-          final width = scaledWidth.clamp(0.0, constraints.maxWidth);
+          final fit = ((constraints.maxWidth + gap) / (minWidth + gap)).floor();
+          final columns = fit >= 4 ? 4 : math.max(1, math.min(fit, 2));
+          final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
           return Wrap(
-            spacing: 12,
-            runSpacing: 8,
-            children: [for (final c in components) SizedBox(width: width, child: _Meter(component: c, dense: true))],
+            spacing: gap,
+            runSpacing: AppSpacing.md,
+            children: [
+              for (final c in components)
+                SizedBox(
+                  width: width,
+                  child: _Meter(component: c, dense: true),
+                ),
+            ],
           );
         },
       );
@@ -43,8 +55,11 @@ class ScoreBreakdownView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final c in components)
-          Padding(padding: const EdgeInsets.only(bottom: 16), child: _Meter(component: c, dense: false)),
+        for (final (i, c) in components.indexed)
+          Padding(
+            padding: EdgeInsets.only(bottom: i == components.length - 1 ? 0 : AppSpacing.xl),
+            child: _Meter(component: c, dense: false),
+          ),
       ],
     );
   }
@@ -59,10 +74,11 @@ class _Meter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final palette = context.palette;
+    final text = context.textStyles;
     final value = component.value;
     final valueText = value == null ? l10n.noData : l10n.percent(scorePercent(value));
-    final barColor = value == null ? null : scoreColors(theme.colorScheme, value).foreground;
+    final barColor = value == null ? palette.borderStrong : palette.tone(scoreTone(value)).solid;
 
     // One spoken node per component ("Location, 82%"); the bar and text are visual.
     return Semantics(
@@ -75,25 +91,28 @@ class _Meter extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(component.label, style: dense ? theme.textTheme.labelSmall : theme.textTheme.titleSmall),
+                child: Text(
+                  component.label,
+                  style: dense ? text.labelMedium?.copyWith(color: palette.textMuted) : text.titleSmall,
+                ),
               ),
-              const SizedBox(width: 4),
-              Text(valueText, style: dense ? theme.textTheme.labelSmall : theme.textTheme.labelLarge),
+              const SizedBox(width: AppSpacing.xs),
+              Text(valueText, style: (dense ? text.labelMedium : text.labelLarge).strong.tabular),
             ],
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: dense ? AppSpacing.xs + 2 : AppSpacing.sm),
           ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(AppRadii.pill),
             child: LinearProgressIndicator(
               value: value ?? 0,
-              minHeight: dense ? 6 : 8,
+              minHeight: dense ? 4 : 6,
               color: barColor,
-              backgroundColor: theme.colorScheme.surfaceContainerHighest,
+              backgroundColor: palette.surfaceSunken,
             ),
           ),
           if (!dense) ...[
-            const SizedBox(height: 4),
-            Text(component.help, style: theme.textTheme.bodySmall),
+            const SizedBox(height: AppSpacing.sm),
+            Text(component.help, style: text.bodySmall?.copyWith(color: palette.textMuted)),
           ],
         ],
       ),

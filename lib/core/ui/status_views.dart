@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 
 /// Centered, scrollable status content that survives 200% text scale.
 class _StatusLayout extends StatelessWidget {
@@ -9,13 +10,67 @@ class _StatusLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppSpacing.xxl),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 480),
+        constraints: const BoxConstraints(maxWidth: 420),
         child: Column(mainAxisSize: MainAxisSize.min, children: children),
       ),
     ),
   );
+}
+
+/// A soft, tinted disc holding the status icon or spinner.
+class _StatusIcon extends StatelessWidget {
+  const _StatusIcon({required this.child, this.tone = Tone.neutral});
+
+  final Widget child;
+  final Tone tone;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Container(
+      width: AppSizes.statusIcon,
+      height: AppSizes.statusIcon,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: context.palette.tone(tone).container, shape: BoxShape.circle),
+      child: IconTheme.merge(
+        data: IconThemeData(size: AppSizes.iconXl, color: context.palette.tone(tone).onContainer),
+        child: child,
+      ),
+    ),
+  );
+}
+
+class _StatusText extends StatelessWidget {
+  const _StatusText({required this.title, this.body, this.liveRegion = false});
+
+  final String title;
+  final String? body;
+  final bool liveRegion;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = context.textStyles;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: AppSpacing.xl),
+        // liveRegion: screen readers announce the status without moving focus.
+        Semantics(
+          liveRegion: liveRegion,
+          child: Text(title, style: text.titleMedium, textAlign: TextAlign.center),
+        ),
+        if (body != null && body!.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            body!,
+            style: text.bodyMedium?.copyWith(color: context.palette.textMuted),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 class LoadingView extends StatelessWidget {
@@ -25,21 +80,12 @@ class LoadingView extends StatelessWidget {
   final String? hint;
 
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return _StatusLayout(
-      children: [
-        const CircularProgressIndicator(),
-        const SizedBox(height: 16),
-        // liveRegion: screen readers announce the status without moving focus.
-        Semantics(liveRegion: true, child: Text(message, style: text.titleMedium, textAlign: TextAlign.center)),
-        if (hint != null) ...[
-          const SizedBox(height: 8),
-          Text(hint!, style: text.bodyMedium, textAlign: TextAlign.center),
-        ],
-      ],
-    );
-  }
+  Widget build(BuildContext context) => _StatusLayout(
+    children: [
+      const _StatusIcon(child: SizedBox.square(dimension: 28, child: CircularProgressIndicator(strokeWidth: 2.5))),
+      _StatusText(title: message, body: hint, liveRegion: true),
+    ],
+  );
 }
 
 class ErrorView extends StatelessWidget {
@@ -52,21 +98,28 @@ class ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return _StatusLayout(
       children: [
-        ExcludeSemantics(child: Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error)),
-        const SizedBox(height: 16),
-        Semantics(
-          liveRegion: true,
-          child: Text(message, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
-        ),
+        const _StatusIcon(tone: Tone.danger, child: Icon(Icons.cloud_off_rounded)),
+        _StatusText(title: message, liveRegion: true),
         if (detail != null && detail!.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          SelectableText(detail!, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.md),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              color: context.palette.surfaceSunken,
+              borderRadius: BorderRadius.circular(AppRadii.sm),
+            ),
+            child: SelectableText(
+              detail!,
+              style: context.textStyles.bodySmall?.copyWith(color: context.palette.textMuted),
+              textAlign: TextAlign.center,
+            ),
+          ),
         ],
-        const SizedBox(height: 16),
-        FilledButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh), label: Text(retryLabel)),
+        const SizedBox(height: AppSpacing.xxl),
+        FilledButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: Text(retryLabel)),
       ],
     );
   }
@@ -82,15 +135,13 @@ class EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return _StatusLayout(
       children: [
-        ExcludeSemantics(child: Icon(icon, size: 48, color: theme.colorScheme.onSurfaceVariant)),
-        const SizedBox(height: 16),
-        Text(message, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
+        _StatusIcon(child: Icon(icon)),
+        _StatusText(title: message),
         if (actionLabel != null && onAction != null) ...[
-          const SizedBox(height: 16),
-          FilledButton.tonal(onPressed: onAction, child: Text(actionLabel!)),
+          const SizedBox(height: AppSpacing.xxl),
+          OutlinedButton(onPressed: onAction, child: Text(actionLabel!)),
         ],
       ],
     );

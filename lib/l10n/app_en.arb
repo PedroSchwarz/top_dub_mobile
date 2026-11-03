@@ -734,5 +734,205 @@
   "openJob": "Opens in your browser",
   "@openJob": {
     "description": "Semantics hint for a job tile"
+  },
+  "themeTooltip": "Appearance",
+  "@themeTooltip": {
+    "description": "Tooltip of the light/dark mode menu"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Follow the device appearance"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light appearance"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark appearance"
+  },
+  "navNews": "News",
+  "@navNews": {
+    "description": "Bottom/rail navigation label"
+  },
+  "navPlaces": "Places",
+  "@navPlaces": {
+    "description": "Bottom/rail navigation label"
+  },
+  "newsTitle": "Irish news",
+  "@newsTitle": {
+    "description": "News page title"
+  },
+  "newsScopeLabel": "Region",
+  "@newsScopeLabel": {
+    "description": "Semantics label of the news region selector"
+  },
+  "newsScopeIreland": "All Ireland",
+  "@newsScopeIreland": {
+    "description": "News region option"
+  },
+  "newsScopeDublin": "Dublin",
+  "@newsScopeDublin": {
+    "description": "News region option"
+  },
+  "newsFilterLabel": "Filter headlines",
+  "@newsFilterLabel": {
+    "description": "Text field label"
+  },
+  "newsClearFilter": "Clear filter",
+  "@newsClearFilter": {
+    "description": "Tooltip of the clear button in the filter field"
+  },
+  "newsRefresh": "Refresh",
+  "@newsRefresh": {
+    "description": "Tooltip of the refresh button"
+  },
+  "newsLoading": "Loading the latest headlines…",
+  "@newsLoading": {
+    "description": "Loading status"
+  },
+  "newsSummary": "{count, plural, =0{No stories} =1{1 story, newest first} other{{count} stories, newest first}}",
+  "@newsSummary": {
+    "description": "Results header and announcement",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newsEmpty": "No stories match. Try another filter or region.",
+  "@newsEmpty": {
+    "description": "Empty results"
+  },
+  "newsMinutesAgo": "{count, plural, =0{Just now} =1{1 min ago} other{{count} min ago}}",
+  "@newsMinutesAgo": {
+    "description": "Relative publish time under an hour",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newsHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@newsHoursAgo": {
+    "description": "Relative publish time under a day",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newsOpenStory": "Opens the full story in your browser",
+  "@newsOpenStory": {
+    "description": "Semantics hint for a story card"
+  },
+  "placesTitle": "Places to visit",
+  "@placesTitle": {
+    "description": "Places page title"
+  },
+  "placesRegionLabel": "Region",
+  "@placesRegionLabel": {
+    "description": "Semantics label of the places region selector"
+  },
+  "placesRegionDublin": "Dublin",
+  "@placesRegionDublin": {
+    "description": "Places region option"
+  },
+  "placesRegionIreland": "All of Ireland",
+  "@placesRegionIreland": {
+    "description": "Places region option"
+  },
+  "placesCategoryLabel": "Category",
+  "@placesCategoryLabel": {
+    "description": "Section label above the category chips"
+  },
+  "placesCategoryAll": "All",
+  "@placesCategoryAll": {
+    "description": "Category chip"
+  },
+  "placesCategoryHistory": "History",
+  "@placesCategoryHistory": {
+    "description": "Category chip and card label"
+  },
+  "placesCategoryMuseum": "Museums",
+  "@placesCategoryMuseum": {
+    "description": "Category chip and card label"
+  },
+  "placesCategoryNature": "Nature",
+  "@placesCategoryNature": {
+    "description": "Category chip and card label"
+  },
+  "placesCategoryLandmark": "Landmarks",
+  "@placesCategoryLandmark": {
+    "description": "Category chip and card label"
+  },
+  "placesCategoryExperience": "Experiences",
+  "@placesCategoryExperience": {
+    "description": "Category chip and card label"
+  },
+  "placesLoading": "Finding the best places…",
+  "@placesLoading": {
+    "description": "Loading status"
+  },
+  "placesSummary": "{count, plural, =0{No places} =1{1 place, most famous first} other{{count} places, most famous first}}",
+  "@placesSummary": {
+    "description": "Results header and announcement",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placesEmpty": "No places in this category yet.",
+  "@placesEmpty": {
+    "description": "Empty results"
+  },
+  "placesDistance": "{km} km from the city centre",
+  "@placesDistance": {
+    "description": "Distance from O'Connell Bridge",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "placesLanguages": "{count, plural, =1{On Wikipedia in 1 language} other{On Wikipedia in {count} languages}}",
+  "@placesLanguages": {
+    "description": "Popularity fact",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placesReadMore": "Read more",
+  "@placesReadMore": {
+    "description": "Button that opens the Wikipedia article"
+  },
+  "placesReadMoreAbout": "Read more about {name} on Wikipedia",
+  "@placesReadMoreAbout": {
+    "description": "Semantics label of the Read more button",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesMap": "Map",
+  "@placesMap": {
+    "description": "Button that opens the place on a map"
+  },
+  "placesMapOf": "Show {name} on a map",
+  "@placesMapOf": {
+    "description": "Semantics label of the Map button",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAttribution": "Ranked by how many Wikipedia language editions cover each place. Summaries and photos from Wikipedia (CC BY-SA).",
+  "@placesAttribution": {
+    "description": "Note under the places header"
   }
 }

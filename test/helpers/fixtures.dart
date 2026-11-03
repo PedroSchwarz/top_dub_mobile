@@ -1,4 +1,6 @@
 import 'package:top_dub/features/jobs/data/job_models.dart';
+import 'package:top_dub/features/news/data/news_models.dart';
+import 'package:top_dub/features/places/data/place_models.dart';
 import 'package:top_dub/features/rentals/data/rental_models.dart';
 
 /// Shaped like a real `GET /rentals/search` response.
@@ -78,3 +80,71 @@ final jobSearchJson = <String, dynamic>{
 };
 
 JobSearchResult get jobResult => JobSearchResult.fromJson(jobSearchJson);
+
+/// Shaped like a real `GET /news` response.
+final newsJson = <String, dynamic>{
+  'scope': 'ireland',
+  'total': 2,
+  'sources': {'rte': 'ok (1)', 'dublinlive': 'ok (1)', 'irishexaminer': 'error: HTTP 503'},
+  'results': [
+    {
+      'id': 'dublinlive:abc',
+      'source': 'dublinlive',
+      'title': 'Luas Green line delays after collision in Ranelagh',
+      'url': 'https://www.dublinlive.ie/news/luas-1',
+      'summary': 'Services between Ranelagh and Dundrum were suspended.',
+      'published_at': '2026-11-03T17:40:00+00:00',
+      'image': null,
+      'category': 'Dublin News',
+      'dublin': true,
+    },
+    {
+      'id': 'rte:def',
+      'source': 'rte',
+      'title': 'Cork harbour plan approved',
+      'url': 'https://www.rte.ie/news/cork-1',
+      'published_at': '2026-11-01T09:00:00+00:00',
+      'dublin': false,
+    },
+  ],
+};
+
+NewsResult get newsResult => NewsResult.fromJson(newsJson);
+
+/// Shaped like a real `GET /places` response.
+final placesJson = <String, dynamic>{
+  'region': 'dublin',
+  'category': null,
+  'total': 2,
+  'notes': ['Ranked by how many Wikipedia language editions cover each place.'],
+  'results': [
+    {
+      'id': 'Q1',
+      'rank': 1,
+      'name': 'Dublin Castle',
+      'category': 'history',
+      'region': 'dublin',
+      'summary': 'Dublin Castle is a major Irish government complex and tourist attraction.',
+      'image': null,
+      'lat': 53.343,
+      'lon': -6.267,
+      'distance_km': 0.7,
+      'languages': 38,
+      'popularity': 0.73,
+      'wikipedia_url': 'https://en.wikipedia.org/wiki/Dublin_Castle',
+      'maps_url': 'https://www.google.com/maps/search/?api=1&query=53.343,-6.267',
+    },
+    {
+      'id': 'Q2',
+      'rank': 2,
+      'name': 'Book of Kells',
+      'category': 'museum',
+      'region': 'dublin',
+      'languages': 1,
+      'popularity': 0.02,
+      'wikipedia_url': 'https://en.wikipedia.org/wiki/Book_of_Kells',
+    },
+  ],
+};
+
+PlacesResult get placesResult => PlacesResult.fromJson(placesJson);

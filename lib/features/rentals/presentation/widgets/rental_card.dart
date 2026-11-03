@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
+import 'package:top_dub/core/ui/network_photo.dart';
 import 'package:top_dub/features/rentals/data/rental_models.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/listing_facts.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/rental_labels.dart';
@@ -18,11 +20,13 @@ class RentalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final palette = context.palette;
+    final text = context.textStyles;
     final listing = ranked.listing;
     final price = listingPrice(listing, l10n);
     final facts = listingFacts(ranked, l10n);
     final perks = ranked.perksFound;
+    final hasPhoto = listing.photo != null;
 
     final summary = [
       l10n.rankSemantics(ranked.rank),
@@ -45,59 +49,63 @@ class RentalCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (listing.photo != null)
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.network(
-                    listing.photo!,
-                    fit: BoxFit.cover,
-                    excludeFromSemantics: true,
-                    errorBuilder: (_, _, _) => ColoredBox(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      child: Icon(Icons.apartment, size: 48, color: theme.colorScheme.onSurfaceVariant),
+              if (hasPhoto)
+                Stack(
+                  children: [
+                    AspectRatio(
+                      aspectRatio: 16 / 10,
+                      child: ListingPhoto(url: listing.photo!),
                     ),
-                  ),
+                    PositionedDirectional(
+                      top: AppSpacing.md,
+                      start: AppSpacing.md,
+                      child: RankBadge(rank: ranked.rank),
+                    ),
+                  ],
                 ),
               Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (!hasPhoto) ...[RankBadge(rank: ranked.rank), const SizedBox(height: AppSpacing.md)],
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        RankBadge(rank: ranked.rank),
-                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(price, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-                              const SizedBox(height: 2),
+                              Text(price, style: text.titleLarge.tabular),
+                              const SizedBox(height: AppSpacing.xxs),
                               Text(
                                 listing.address,
-                                style: theme.textTheme.bodyMedium,
+                                style: text.bodyMedium?.copyWith(color: palette.textMuted),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.md),
                         ScoreBadge(score: ranked.score),
                       ],
                     ),
-                    if (facts.isNotEmpty) ...[const SizedBox(height: 8), ListingFactsWrap(facts: facts)],
-                    const SizedBox(height: 12),
+                    if (facts.isNotEmpty) ...[const SizedBox(height: AppSpacing.md), ListingFactsWrap(facts: facts)],
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                      child: Divider(),
+                    ),
                     ScoreBreakdownView(breakdown: ranked.breakdown, dense: true),
                     if (perks.isNotEmpty) ...[
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacing.lg),
                       Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
+                        spacing: AppSpacing.xs + 2,
+                        runSpacing: AppSpacing.xs + 2,
                         children: [
-                          for (final p in perks.take(maxPerks)) _PerkPill(text: perkLabelFromWire(p, l10n)),
-                          if (perks.length > maxPerks) _PerkPill(text: l10n.morePerks(perks.length - maxPerks)),
+                          for (final p in perks.take(maxPerks))
+                            AppPill(label: perkLabelFromWire(p, l10n), outlined: true),
+                          if (perks.length > maxPerks) AppPill(label: l10n.morePerks(perks.length - maxPerks)),
                         ],
                       ),
                     ],
@@ -112,24 +120,16 @@ class RentalCard extends StatelessWidget {
   }
 }
 
-/// Non-interactive label (a Chip would suggest it can be tapped).
-class _PerkPill extends StatelessWidget {
-  const _PerkPill({required this.text});
+/// A listing photo with an apartment placeholder. See [NetworkPhoto].
+class ListingPhoto extends StatelessWidget {
+  const ListingPhoto({required this.url, this.semanticLabel, super.key});
 
-  final String text;
+  final String url;
+
+  /// Null for decorative photos (e.g. inside a card that already has a label).
+  final String? semanticLabel;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(color: scheme.secondaryContainer, borderRadius: BorderRadius.circular(8)),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: Text(
-          text,
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSecondaryContainer),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      NetworkPhoto(url: url, placeholderIcon: Icons.apartment_rounded, semanticLabel: semanticLabel);
 }

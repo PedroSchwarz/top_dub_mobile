@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:top_dub/app/di/locator.dart';
+import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/search_status.dart';
 import 'package:top_dub/core/ui/a11y.dart';
 import 'package:top_dub/core/ui/breakpoints.dart';
@@ -111,7 +112,9 @@ class _JobsPageState extends State<JobsPage> {
               title: Text(l10n.jobsTitle),
               actions: [
                 if (!wide)
-                  IconButton(icon: const Icon(Icons.tune), tooltip: l10n.filters, onPressed: _openFiltersSheet),
+                  IconButton(icon: const Icon(Icons.tune_rounded), tooltip: l10n.filters, onPressed: _openFiltersSheet),
+                const ThemeModeButton(),
+                const SizedBox(width: AppSpacing.sm),
               ],
             ),
             body: wide
@@ -119,7 +122,7 @@ class _JobsPageState extends State<JobsPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       SizedBox(
-                        width: 360,
+                        width: AppSizes.sidePanelWidth,
                         child: JobFiltersPanel(initialFilters: _bloc.state.filters, onSubmitted: _submit),
                       ),
                       const VerticalDivider(width: 1),
