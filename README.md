@@ -1,12 +1,18 @@
 # top_dub
 
-Flutter client for the [top_dub backend](../../Backend/top_dub_backend). It shows ranked Dublin rentals and
-Irish job searches.
+Flutter client for the [top_dub backend](../../Backend/top_dub_backend). It shows ranked Dublin rentals, Irish job
+searches, the latest Irish news and the top places to visit.
 
 - **Rentals**: ranks MyHome.ie listings by value, location, agent reviews and perks. Each card shows the score
   and its breakdown, and a detail page explains every component.
 - **Jobs**: LinkedIn (plus Jooble if configured) results, newest first, with each source's status and
   pre-filled links to Indeed, IrishJobs, Jobs.ie and Glassdoor.
+- **News**: the latest headlines from RTÉ, The Irish Times, the Irish Independent, TheJournal.ie, the Irish Examiner
+  and Dublin Live, for all of Ireland or only Dublin, with a headline filter and pull to refresh. Each story opens
+  in the browser.
+- **Places**: a curated list of places to visit in Dublin or across Ireland, ranked by how many Wikipedia language
+  editions cover them, with a category filter, photo, summary, distance from the city centre, and links to Wikipedia
+  and the map.
 
 ## Run
 
@@ -23,7 +29,14 @@ flutter run -d macos               # or an iOS simulator / Android emulator / ch
 | Android emulator | `http://10.0.2.2:8000` |
 | Everything else | `http://localhost:8000` |
 
-Override it with `--dart-define=API_BASE_URL=http://192.168.1.20:8000` (e.g. for a physical phone on your LAN).
+To change it (e.g. for a physical phone on your LAN), set `API_BASE_URL` in `.env`:
+
+```bash
+cp .env.example .env   # required once: .env is a bundled asset, so the build fails without it
+```
+
+A `--dart-define=API_BASE_URL=...` flag overrides `.env`. `.env` is gitignored, but it ships inside the app
+bundle, so never put secrets in it.
 
 > **Web:** the backend has no CORS middleware, so `flutter run -d chrome` needs `CORSMiddleware` added to
 > `app/main.py` first.
@@ -39,6 +52,8 @@ lib/
   features/
     rentals/  data/ (freezed models, filters, repository) · presentation/ (bloc, view, widgets)
     jobs/     same layout
+    news/     same layout
+    places/   same layout
   l10n/       ARB files (en, pt) → generated AppLocalizations
 ```
 
@@ -49,7 +64,7 @@ lib/
   `RentalDetailCubit` reads from the repository's session cache, since the backend has no per-listing endpoint.
 - **DI:** plain get_it. Each Page owns its bloc (factory, closed in `dispose`). Child widgets take only data and
   callbacks.
-- **Routing:** `StatefulShellRoute` with two branches (`/rentals`, `/rentals/listing/:id`, `/jobs`) and path URLs
+- **Routing:** `StatefulShellRoute` with four branches (`/rentals`, `/rentals/listing/:id`, `/jobs`, `/news`, `/places`) and path URLs
   on web.
 - **Responsive:** decided by available width, never by device type:
   - under 600 dp: bottom `NavigationBar`, filters in a bottom sheet;
