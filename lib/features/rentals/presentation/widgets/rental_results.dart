@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+import 'package:top_dub/core/errors/app_failure.dart';
+import 'package:top_dub/core/search_status.dart';
+import 'package:top_dub/core/ui/l10n_extensions.dart';
+import 'package:top_dub/core/ui/responsive_card_list.dart';
+import 'package:top_dub/core/ui/status_views.dart';
+import 'package:top_dub/features/rentals/data/rental_models.dart';
+import 'package:top_dub/features/rentals/presentation/widgets/rental_card.dart';
+import 'package:top_dub/l10n/app_localizations.dart';
+
+class RentalResults extends StatelessWidget {
+  const RentalResults({
+    required this.status,
+    required this.result,
+    required this.failure,
+    required this.failureDetail,
+    required this.onRetry,
+    required this.onOpen,
+    this.onEditFilters,
+    super.key,
+  });
+
+  final SearchStatus status;
+  final RentalSearchResult? result;
+  final AppFailure? failure;
+  final String? failureDetail;
+  final VoidCallback onRetry;
+  final ValueChanged<RankedListing> onOpen;
+
+  /// Null when the filters are already on screen (wide layouts).
+  final VoidCallback? onEditFilters;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final result = this.result;
+
+    if (result == null) {
+      return switch (status) {
+        SearchStatus.failure => ErrorView(
+          message: (failure ?? AppFailure.unknown).message(l10n),
+          detail: failureDetail,
+          retryLabel: l10n.retry,
+          onRetry: onRetry,
+        ),
+        _ => LoadingView(message: l10n.rentalsLoading, hint: l10n.rentalsLoadingHint),
+      };
+    }
+
+    final loading = status == SearchStatus.loading;
+    if (result.results.isEmpty && !loading) {
+      return EmptyView(
+        icon: Icons.search_off,
+        message: l10n.rentalsEmpty,
+        actionLabel: onEditFilters == null ? null : l10n.editFilters,
+        onAction: onEditFilters,
+      );
+    }
+
+    return Column(
+      children: [
+        // Reserve the bar's height so results don't jump when it appears.
+        SizedBox(
+          height: 4,
+          child: loading ? LinearProgressIndicator(semanticsLabel: l10n.rentalsUpdating) : null,
+        ),
+        Expanded(
+          child: ResponsiveCardList(
+            header: _ResultsHeader(result: result),
+            itemCount: result.results.length,
+            itemBuilder: (context, i) {
+              final ranked = result.results[i];
+              return RentalCard(ranked: ranked, onTap: () => onOpen(ranked));
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ResultsHeader extends StatelessWidget {
+  const _ResultsHeader({required this.result});
+
+  final RentalSearchResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.rentalsSummary(result.returned, result.totalScraped),
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+        if (result.notes.isNotEmpty)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            leading: const Icon(Icons.info_outline),
+            title: Text(l10n.notesTitle),
+            children: [
+              for (final note in result.notes)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  leading: const ExcludeSemantics(child: Icon(Icons.chevron_right)),
+                  title: Text(note),
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+}

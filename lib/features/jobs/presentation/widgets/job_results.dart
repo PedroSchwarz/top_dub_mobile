@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:top_dub/core/errors/app_failure.dart';
+import 'package:top_dub/core/search_status.dart';
+import 'package:top_dub/core/ui/form_layout.dart';
+import 'package:top_dub/core/ui/l10n_extensions.dart';
+import 'package:top_dub/core/ui/responsive_card_list.dart';
+import 'package:top_dub/core/ui/status_views.dart';
+import 'package:top_dub/features/jobs/data/job_models.dart';
+import 'package:top_dub/features/jobs/presentation/widgets/job_labels.dart';
+import 'package:top_dub/features/jobs/presentation/widgets/job_tile.dart';
+import 'package:top_dub/l10n/app_localizations.dart';
+
+class JobResults extends StatelessWidget {
+  const JobResults({
+    required this.status,
+    required this.result,
+    required this.failure,
+    required this.failureDetail,
+    required this.onRetry,
+    required this.onOpenUrl,
+    this.onStartSearch,
+    super.key,
+  });
+
+  final SearchStatus status;
+  final JobSearchResult? result;
+  final AppFailure? failure;
+  final String? failureDetail;
+  final VoidCallback onRetry;
+  final ValueChanged<String> onOpenUrl;
+
+  /// Opens the filters; null when they are already on screen.
+  final VoidCallback? onStartSearch;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final result = this.result;
+
+    if (result == null) {
+      return switch (status) {
+        SearchStatus.initial => EmptyView(
+          icon: Icons.work_outline,
+          message: l10n.jobsIdle,
+          actionLabel: onStartSearch == null ? null : l10n.jobsStartSearch,
+          onAction: onStartSearch,
+        ),
+        SearchStatus.failure => ErrorView(
+          message: (failure ?? AppFailure.unknown).message(l10n),
+          detail: failureDetail,
+          retryLabel: l10n.retry,
+          onRetry: onRetry,
+        ),
+        _ => LoadingView(message: l10n.jobsLoading),
+      };
+    }
+
+    final loading = status == SearchStatus.loading;
+    return Column(
+      children: [
+        SizedBox(height: 4, child: loading ? LinearProgressIndicator(semanticsLabel: l10n.jobsLoading) : null),
+        Expanded(
+          child: ResponsiveCardList(
+            maxItemWidth: 560,
+            header: _JobsHeader(result: result, onOpenUrl: onOpenUrl),
+            itemCount: result.results.length,
+            itemBuilder: (context, i) {
+              final job = result.results[i];
+              return JobTile(job: job, position: i + 1, onTap: () => onOpenUrl(job.url));
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _JobsHeader extends StatelessWidget {
+  const _JobsHeader({required this.result, required this.onOpenUrl});
+
+  final JobSearchResult result;
+  final ValueChanged<String> onOpenUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(header: true, child: Text(l10n.jobsSummary(result.total), style: theme.textTheme.titleMedium)),
+        if (result.sources.isNotEmpty) ...[
+          SectionHeader(l10n.sourcesTitle),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final MapEntry(:key, :value) in result.sources.entries)
+                // Icon + text: the status never relies on color alone.
+                Chip(
+                  avatar: Icon(switch (value) {
+                    _ when value.startsWith('ok') => Icons.check_circle_outline,
+                    _ when value.startsWith('skipped') => Icons.info_outline,
+                    _ => Icons.error_outline,
+                  }, size: 18),
+                  label: Text(l10n.sourceStatus(siteName(key), value)),
+                ),
+            ],
+          ),
+        ],
+        if (result.searchLinks.isNotEmpty) ...[
+          SectionHeader(l10n.searchElsewhere),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final MapEntry(:key, :value) in result.searchLinks.entries)
+                Tooltip(
+                  message: l10n.searchOn(siteName(key)),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.open_in_new, size: 18),
+                    label: Text(siteName(key)),
+                    onPressed: () => onOpenUrl(value),
+                  ),
+                ),
+            ],
+          ),
+        ],
+        if (result.results.isEmpty) ...[
+          const SizedBox(height: 24),
+          Text(l10n.jobsEmpty, style: theme.textTheme.bodyLarge),
+        ],
+      ],
+    );
+  }
+}

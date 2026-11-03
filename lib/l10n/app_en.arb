@@ -1,0 +1,738 @@
+{
+  "@@locale": "en",
+  "appTitle": "Top Dub",
+  "@appTitle": {
+    "description": "App name"
+  },
+  "navRentals": "Rentals",
+  "@navRentals": {
+    "description": "Bottom/rail navigation label"
+  },
+  "navJobs": "Jobs",
+  "@navJobs": {
+    "description": "Bottom/rail navigation label"
+  },
+  "pageNotFound": "This page doesn't exist.",
+  "@pageNotFound": {
+    "description": "Router error page"
+  },
+  "goToRentals": "Go to rentals",
+  "@goToRentals": {
+    "description": "Button on the error page"
+  },
+  "couldNotOpenLink": "Couldn't open the link.",
+  "@couldNotOpenLink": {
+    "description": "Snackbar when the browser can't open a URL"
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Retry button"
+  },
+  "filters": "Filters",
+  "@filters": {
+    "description": "Opens the filters sheet"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Submits the filters"
+  },
+  "resetFilters": "Reset",
+  "@resetFilters": {
+    "description": "Resets filters to defaults"
+  },
+  "failureNetwork": "Can't reach the top_dub backend. Is it running?",
+  "@failureNetwork": {
+    "description": "Error"
+  },
+  "failureTimeout": "The search took too long. Try fewer pages.",
+  "@failureTimeout": {
+    "description": "Error"
+  },
+  "failureBadRequest": "The backend rejected these filters.",
+  "@failureBadRequest": {
+    "description": "Error"
+  },
+  "failureUpstream": "The listing site couldn't be scraped right now.",
+  "@failureUpstream": {
+    "description": "Error (HTTP 502)"
+  },
+  "failureServer": "The backend hit an error.",
+  "@failureServer": {
+    "description": "Error"
+  },
+  "failureUnknown": "Something went wrong reading the results.",
+  "@failureUnknown": {
+    "description": "Error"
+  },
+  "rentalsTitle": "Dublin rentals",
+  "@rentalsTitle": {
+    "description": "Rentals app bar title"
+  },
+  "rentalsLoading": "Ranking rentals…",
+  "@rentalsLoading": {
+    "description": "Loading message"
+  },
+  "rentalsLoadingHint": "The first search scrapes MyHome.ie and can take a minute. Repeat searches are cached.",
+  "@rentalsLoadingHint": {
+    "description": "Loading hint"
+  },
+  "rentalsUpdating": "Updating ranking",
+  "@rentalsUpdating": {
+    "description": "Semantics label of the progress bar over old results"
+  },
+  "rentalsEmpty": "No listings match these filters.",
+  "@rentalsEmpty": {
+    "description": "Empty results"
+  },
+  "editFilters": "Edit filters",
+  "@editFilters": {
+    "description": "Button in empty state"
+  },
+  "rentalsSummary": "Top {returned} of {total} listings scraped",
+  "@rentalsSummary": {
+    "description": "Results header",
+    "placeholders": {
+      "returned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalsAnnouncement": "{count, plural, =0{No rentals found} =1{1 rental ranked} other{{count} rentals ranked}}",
+  "@rentalsAnnouncement": {
+    "description": "Screen reader announcement when results arrive",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notesTitle": "About this ranking",
+  "@notesTitle": {
+    "description": "Expandable notes from the backend"
+  },
+  "rankBadge": "#{rank}",
+  "@rankBadge": {
+    "description": "Visual rank badge",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "rankSemantics": "Rank {rank}",
+  "@rankSemantics": {
+    "description": "Spoken rank",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSemantics": "Score {score} out of 100",
+  "@scoreSemantics": {
+    "description": "Spoken score",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "pricePerMonth": "{price}/month",
+  "@pricePerMonth": {
+    "description": "Monthly rent",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOnRequest": "Price on request",
+  "@priceOnRequest": {
+    "description": "No price"
+  },
+  "beds": "{count, plural, =0{Studio} =1{1 bed} other{{count} beds}}",
+  "@beds": {
+    "description": "Bedrooms",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "baths": "{count, plural, =1{1 bath} other{{count} baths}}",
+  "@baths": {
+    "description": "Bathrooms",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "berRating": "BER {rating}",
+  "@berRating": {
+    "description": "Irish energy rating",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceAway": "{km} km away",
+  "@distanceAway": {
+    "description": "Distance to commute target",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "transitStops": "{count, plural, =0{No stops within 1 km} =1{1 stop within 1 km} other{{count} stops within 1 km}}",
+  "@transitStops": {
+    "description": "Public transport stops",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "morePerks": "+{count} more",
+  "@morePerks": {
+    "description": "Overflow chip for perks",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openDetails": "Show details",
+  "@openDetails": {
+    "description": "Semantics hint for a rental card"
+  },
+  "scoreBreakdownTitle": "Score breakdown",
+  "@scoreBreakdownTitle": {
+    "description": "Section title"
+  },
+  "overallScore": "Overall score",
+  "@overallScore": {
+    "description": "Label"
+  },
+  "componentValue": "Value",
+  "@componentValue": {
+    "description": "Score component"
+  },
+  "componentLocation": "Location",
+  "@componentLocation": {
+    "description": "Score component"
+  },
+  "componentReviews": "Agent reviews",
+  "@componentReviews": {
+    "description": "Score component"
+  },
+  "componentPerks": "Perks",
+  "@componentPerks": {
+    "description": "Score component"
+  },
+  "componentValueHelp": "Rent compared with the median for the same number of bedrooms.",
+  "@componentValueHelp": {
+    "description": "Help"
+  },
+  "componentLocationHelp": "Distance to your commute target plus nearby Luas, DART and bus stops.",
+  "@componentLocationHelp": {
+    "description": "Help"
+  },
+  "componentReviewsHelp": "Google rating of the letting agent.",
+  "@componentReviewsHelp": {
+    "description": "Help"
+  },
+  "componentPerksHelp": "Parking, balcony, bills included and other perks, plus the BER rating.",
+  "@componentPerksHelp": {
+    "description": "Help"
+  },
+  "noData": "No data",
+  "@noData": {
+    "description": "Score component without data"
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "description": "A percentage",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "weightPercent": "Weight {value}%",
+  "@weightPercent": {
+    "description": "Component weight",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "detailNotFound": "This listing isn't in the current results. Run a search first.",
+  "@detailNotFound": {
+    "description": "Detail deep link without data"
+  },
+  "backToRentals": "Back to rentals",
+  "@backToRentals": {
+    "description": "Button"
+  },
+  "openListing": "Open original listing",
+  "@openListing": {
+    "description": "Button opening MyHome.ie"
+  },
+  "listingPhoto": "Photo of {address}",
+  "@listingPhoto": {
+    "description": "Image semantics label",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "detailsTitle": "Details",
+  "@detailsTitle": {
+    "description": "Section title"
+  },
+  "deposit": "Deposit {amount}",
+  "@deposit": {
+    "description": "Fact",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "availableFrom": "Available from {date}",
+  "@availableFrom": {
+    "description": "Fact",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "listedOn": "Listed {date}",
+  "@listedOn": {
+    "description": "Fact",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "eircode": "Eircode {code}",
+  "@eircode": {
+    "description": "Irish postcode",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "privateLandlord": "Private landlord",
+  "@privateLandlord": {
+    "description": "Fact"
+  },
+  "agentRating": "{agent}: {rating} ★ from {count} reviews",
+  "@agentRating": {
+    "description": "Agent rating",
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentNoRating": "{agent}: no reviews score",
+  "@agentNoRating": {
+    "description": "Agent without rating",
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "areaMedian": "Median for this size: {price}",
+  "@areaMedian": {
+    "description": "Price context",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "perksFoundTitle": "Perks found",
+  "@perksFoundTitle": {
+    "description": "Section title"
+  },
+  "noPerksFound": "No perks detected in the description.",
+  "@noPerksFound": {
+    "description": "Empty perks"
+  },
+  "descriptionTitle": "Description",
+  "@descriptionTitle": {
+    "description": "Section title"
+  },
+  "filtersTitle": "Search filters",
+  "@filtersTitle": {
+    "description": "Panel title"
+  },
+  "commuteTarget": "Commute to",
+  "@commuteTarget": {
+    "description": "Field label"
+  },
+  "commuteTargetHelper": "e.g. Grand Canal Dock. Defaults to O'Connell Bridge.",
+  "@commuteTargetHelper": {
+    "description": "Field helper"
+  },
+  "minRent": "Min rent (€/month)",
+  "@minRent": {
+    "description": "Field label"
+  },
+  "maxRent": "Max rent (€/month)",
+  "@maxRent": {
+    "description": "Field label"
+  },
+  "minBeds": "Min beds",
+  "@minBeds": {
+    "description": "Field label"
+  },
+  "maxBeds": "Max beds",
+  "@maxBeds": {
+    "description": "Field label"
+  },
+  "invalidNumber": "Enter a whole number",
+  "@invalidNumber": {
+    "description": "Validation"
+  },
+  "minAboveMax": "Can't be more than the maximum",
+  "@minAboveMax": {
+    "description": "Validation"
+  },
+  "propertyType": "Property type",
+  "@propertyType": {
+    "description": "Field label"
+  },
+  "propertyAny": "Any",
+  "@propertyAny": {
+    "description": "Option"
+  },
+  "propertyApartment": "Apartment",
+  "@propertyApartment": {
+    "description": "Option"
+  },
+  "propertyHouse": "House",
+  "@propertyHouse": {
+    "description": "Option"
+  },
+  "mustHaveTitle": "Must have",
+  "@mustHaveTitle": {
+    "description": "Perk filter section"
+  },
+  "weightsTitle": "What matters most",
+  "@weightsTitle": {
+    "description": "Weights section"
+  },
+  "weightsHelp": "Weights are relative; they don't need to add up to 100%.",
+  "@weightsHelp": {
+    "description": "Weights helper"
+  },
+  "advancedTitle": "Advanced",
+  "@advancedTitle": {
+    "description": "Section"
+  },
+  "pagesToScrape": "{count, plural, =1{1 page to scrape} other{{count} pages to scrape}}",
+  "@pagesToScrape": {
+    "description": "Slider label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesHelp": "20 listings per page. More pages give better price medians but take longer.",
+  "@pagesHelp": {
+    "description": "Slider helper"
+  },
+  "readFullListings": "Read full listings",
+  "@readFullListings": {
+    "description": "Switch"
+  },
+  "readFullListingsHelp": "Needed to detect perks. Slower.",
+  "@readFullListingsHelp": {
+    "description": "Switch helper"
+  },
+  "scoreTransit": "Score public transport",
+  "@scoreTransit": {
+    "description": "Switch"
+  },
+  "scoreTransitHelp": "Counts Luas, DART and bus stops from OpenStreetMap.",
+  "@scoreTransitHelp": {
+    "description": "Switch helper"
+  },
+  "perkParking": "Parking",
+  "@perkParking": {
+    "description": "Perk"
+  },
+  "perkBalcony": "Balcony",
+  "@perkBalcony": {
+    "description": "Perk"
+  },
+  "perkGarden": "Garden",
+  "@perkGarden": {
+    "description": "Perk"
+  },
+  "perkFurnished": "Furnished",
+  "@perkFurnished": {
+    "description": "Perk"
+  },
+  "perkDishwasher": "Dishwasher",
+  "@perkDishwasher": {
+    "description": "Perk"
+  },
+  "perkWashingMachine": "Washing machine",
+  "@perkWashingMachine": {
+    "description": "Perk"
+  },
+  "perkDryer": "Dryer",
+  "@perkDryer": {
+    "description": "Perk"
+  },
+  "perkEnsuite": "Ensuite",
+  "@perkEnsuite": {
+    "description": "Perk"
+  },
+  "perkGym": "Gym",
+  "@perkGym": {
+    "description": "Perk"
+  },
+  "perkConcierge": "Concierge",
+  "@perkConcierge": {
+    "description": "Perk"
+  },
+  "perkLift": "Lift",
+  "@perkLift": {
+    "description": "Perk"
+  },
+  "perkBikeStorage": "Bike storage",
+  "@perkBikeStorage": {
+    "description": "Perk"
+  },
+  "perkStorage": "Storage",
+  "@perkStorage": {
+    "description": "Perk"
+  },
+  "perkPetsAllowed": "Pets allowed",
+  "@perkPetsAllowed": {
+    "description": "Perk"
+  },
+  "perkBillsIncluded": "Bills included",
+  "@perkBillsIncluded": {
+    "description": "Perk"
+  },
+  "perkWifiIncluded": "Wi-Fi included",
+  "@perkWifiIncluded": {
+    "description": "Perk"
+  },
+  "jobsTitle": "Irish jobs",
+  "@jobsTitle": {
+    "description": "Jobs app bar title"
+  },
+  "jobsIdle": "Search LinkedIn and Jooble for jobs in Ireland.",
+  "@jobsIdle": {
+    "description": "Initial state"
+  },
+  "jobsStartSearch": "Start a search",
+  "@jobsStartSearch": {
+    "description": "Button"
+  },
+  "jobsLoading": "Searching job boards…",
+  "@jobsLoading": {
+    "description": "Loading"
+  },
+  "jobsEmpty": "No jobs match. Try fewer filters, or search the other boards above.",
+  "@jobsEmpty": {
+    "description": "Empty"
+  },
+  "jobsSummary": "{count, plural, =0{No jobs} =1{1 job, newest first} other{{count} jobs, newest first}}",
+  "@jobsSummary": {
+    "description": "Results header and announcement",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourcesTitle": "Sources",
+  "@sourcesTitle": {
+    "description": "Section"
+  },
+  "searchElsewhere": "Search elsewhere",
+  "@searchElsewhere": {
+    "description": "Section"
+  },
+  "searchOn": "Search on {site}",
+  "@searchOn": {
+    "description": "Link chip tooltip",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceStatus": "{source}: {status}",
+  "@sourceStatus": {
+    "description": "Status of a job source",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "jobKeywords": "Keywords (required)",
+  "@jobKeywords": {
+    "description": "Field label"
+  },
+  "jobKeywordsHelper": "e.g. python backend",
+  "@jobKeywordsHelper": {
+    "description": "Field helper"
+  },
+  "jobKeywordsRequired": "Enter keywords to search",
+  "@jobKeywordsRequired": {
+    "description": "Validation"
+  },
+  "jobLocation": "Location",
+  "@jobLocation": {
+    "description": "Field label"
+  },
+  "workplaceTitle": "Workplace",
+  "@workplaceTitle": {
+    "description": "Section"
+  },
+  "workplaceOnsite": "On-site",
+  "@workplaceOnsite": {
+    "description": "Option"
+  },
+  "workplaceRemote": "Remote",
+  "@workplaceRemote": {
+    "description": "Option"
+  },
+  "workplaceHybrid": "Hybrid",
+  "@workplaceHybrid": {
+    "description": "Option"
+  },
+  "postedTitle": "Posted",
+  "@postedTitle": {
+    "description": "Section"
+  },
+  "postedAny": "Any time",
+  "@postedAny": {
+    "description": "Option"
+  },
+  "postedDay": "Past 24 hours",
+  "@postedDay": {
+    "description": "Option"
+  },
+  "postedWeek": "Past week",
+  "@postedWeek": {
+    "description": "Option"
+  },
+  "postedMonth": "Past month",
+  "@postedMonth": {
+    "description": "Option"
+  },
+  "experienceTitle": "Experience",
+  "@experienceTitle": {
+    "description": "Section"
+  },
+  "experienceInternship": "Internship",
+  "@experienceInternship": {
+    "description": "Option"
+  },
+  "experienceEntry": "Entry level",
+  "@experienceEntry": {
+    "description": "Option"
+  },
+  "experienceAssociate": "Associate",
+  "@experienceAssociate": {
+    "description": "Option"
+  },
+  "experienceMidSenior": "Mid-senior",
+  "@experienceMidSenior": {
+    "description": "Option"
+  },
+  "experienceDirector": "Director",
+  "@experienceDirector": {
+    "description": "Option"
+  },
+  "experienceExecutive": "Executive",
+  "@experienceExecutive": {
+    "description": "Option"
+  },
+  "jobTypeTitle": "Job type",
+  "@jobTypeTitle": {
+    "description": "Section"
+  },
+  "jobTypeFullTime": "Full-time",
+  "@jobTypeFullTime": {
+    "description": "Option"
+  },
+  "jobTypePartTime": "Part-time",
+  "@jobTypePartTime": {
+    "description": "Option"
+  },
+  "jobTypeContract": "Contract",
+  "@jobTypeContract": {
+    "description": "Option"
+  },
+  "jobTypeTemporary": "Temporary",
+  "@jobTypeTemporary": {
+    "description": "Option"
+  },
+  "jobTypeInternship": "Internship",
+  "@jobTypeInternship": {
+    "description": "Option"
+  },
+  "salaryMin": "Min salary (€/year)",
+  "@salaryMin": {
+    "description": "Field label"
+  },
+  "radiusKm": "Radius (km)",
+  "@radiusKm": {
+    "description": "Field label"
+  },
+  "excludeWords": "Exclude title words",
+  "@excludeWords": {
+    "description": "Field label"
+  },
+  "excludeWordsHelper": "Comma separated, e.g. lead, principal",
+  "@excludeWordsHelper": {
+    "description": "Field helper"
+  },
+  "jobPostedOn": "Posted {date}",
+  "@jobPostedOn": {
+    "description": "Job fact",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "openJob": "Opens in your browser",
+  "@openJob": {
+    "description": "Semantics hint for a job tile"
+  }
+}

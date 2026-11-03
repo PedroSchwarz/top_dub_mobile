@@ -1,0 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.freezed.dart"
+    - "**/*.g.dart"
+    - lib/l10n/app_localizations*.dart
+  errors:
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    always_declare_return_types: true
+    prefer_final_locals: true
+    require_trailing_commas: false
+    avoid_print: true
+
+# bloc_lint (run with `bloc lint .` if bloc_tools is installed)
+bloc:
+  rules:
+    - avoid_flutter_imports
+    - avoid_public_bloc_methods
+    - prefer_void_public_cubit_methods
+    - prefer_file_naming_conventions

@@ -1,0 +1,80 @@
+import 'package:top_dub/features/jobs/data/job_models.dart';
+import 'package:top_dub/features/rentals/data/rental_models.dart';
+
+/// Shaped like a real `GET /rentals/search` response.
+final rentalSearchJson = <String, dynamic>{
+  'total_scraped': 40,
+  'returned': 2,
+  'weights': {'value': 0.35, 'location': 0.35, 'reviews': 0.1, 'perks': 0.2},
+  'notes': ['Location is scored at locality level'],
+  'results': [
+    {
+      'rank': 1,
+      'score': 0.8123,
+      'breakdown': {'value': 0.71, 'location': 0.93, 'reviews': null, 'perks': 0.64},
+      'perks_found': ['parking', 'balcony', 'dishwasher', 'washing_machine', 'gym'],
+      'distance_km': 1.24,
+      'transit_stops_nearby': 12,
+      'agent_rating': 4.6,
+      'agent_rating_count': 88,
+      'area_median_price': 2400,
+      'listing': {
+        'id': '4801234',
+        'source': 'myhome',
+        'url': 'https://www.myhome.ie/rentals/brochure/4801234',
+        'address': 'Apartment 12, Hanover Quay, Grand Canal Dock, Dublin 2',
+        'locality': 'Grand Canal Dock',
+        'price_monthly': 2300,
+        'beds': 2,
+        'baths': 2,
+        'ber': 'A3',
+        'agent': 'Sherry FitzGerald',
+        'is_private_landlord': false,
+        'description': 'Bright apartment with balcony and parking.',
+        'features': ['Allocated parking', 'Balcony'],
+        'photo': null,
+      },
+    },
+    {
+      'rank': 2,
+      'score': 0.41,
+      'breakdown': {'value': 0.4, 'location': 0.42, 'reviews': null, 'perks': null},
+      'perks_found': <String>[],
+      'distance_km': null,
+      'transit_stops_nearby': null,
+      'listing': {
+        'id': '4805678',
+        'source': 'myhome',
+        'url': 'https://www.myhome.ie/rentals/brochure/4805678',
+        'address': 'Main Street, Swords, Co. Dublin',
+        'price_monthly': null,
+        'beds': 0,
+        'is_private_landlord': true,
+      },
+    },
+  ],
+};
+
+RentalSearchResult get rentalResult => RentalSearchResult.fromJson(rentalSearchJson);
+
+RankedListing get topListing => rentalResult.results.first;
+
+final jobSearchJson = <String, dynamic>{
+  'filters': {'q': 'python', 'location': 'Dublin'},
+  'total': 1,
+  'sources': {'linkedin': 'ok (1)', 'jooble': 'skipped: set JOOBLE_API_KEY'},
+  'search_links': {'indeed': 'https://ie.indeed.com/jobs?q=python', 'glassdoor': 'https://www.glassdoor.ie/Job'},
+  'results': [
+    {
+      'id': 'li-1',
+      'source': 'linkedin',
+      'title': 'Senior Python Engineer',
+      'company': 'Acme',
+      'location': 'Dublin, County Dublin, Ireland',
+      'url': 'https://www.linkedin.com/jobs/view/1',
+      'posted_at': '2026-11-01',
+    },
+  ],
+};
+
+JobSearchResult get jobResult => JobSearchResult.fromJson(jobSearchJson);
