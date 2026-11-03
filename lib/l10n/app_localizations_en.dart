@@ -703,4 +703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get placesAttribution =>
       'Ranked by how many Wikipedia language editions cover each place. Summaries and photos from Wikipedia (CC BY-SA).';
+
+  @override
+  String get placesShowAll => 'Show all categories';
 }

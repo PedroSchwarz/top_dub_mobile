@@ -290,6 +290,31 @@ abstract final class AppTheme {
         subtitleTextStyle: text.bodySmall?.copyWith(color: palette.textMuted),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.md))),
       ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(0, AppSizes.controlHeight - 8)),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
+          shape: const WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadii.md))),
+          ),
+          side: WidgetStatePropertyAll(BorderSide(color: palette.borderStrong)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? scheme.surfaceContainerHighest : palette.surfaceRaised,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? palette.textPrimary : palette.textMuted,
+          ),
+          iconColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? palette.textPrimary : palette.textMuted,
+          ),
+          textStyle: WidgetStateProperty.resolveWith(
+            (states) => text.labelLarge?.copyWith(
+              fontWeight: states.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
+        ),
+      ),
       expansionTileTheme: ExpansionTileThemeData(
         shape: const Border(),
         collapsedShape: const Border(),

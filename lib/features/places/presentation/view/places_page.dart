@@ -84,7 +84,8 @@ class _PlacesPageState extends State<PlacesPage> {
             Expanded(
               child: BlocBuilder<PlacesBloc, PlacesState>(
                 bloc: _bloc,
-                buildWhen: (p, c) => p.status != c.status || p.result != c.result || p.failure != c.failure,
+                buildWhen: (p, c) =>
+                    p.status != c.status || p.result != c.result || p.failure != c.failure || p.query != c.query,
                 builder: (context, state) => PlacesResults(
                   status: state.status,
                   result: state.result,
@@ -92,6 +93,9 @@ class _PlacesPageState extends State<PlacesPage> {
                   failureDetail: state.failureDetail,
                   onRetry: () => _bloc.add(const PlacesEvent.retried()),
                   onOpenUrl: (url) => openExternalUrl(context, url),
+                  onShowAll: state.query.category == null
+                      ? null
+                      : () => _bloc.add(PlacesEvent.requested(state.query.copyWith(category: null))),
                 ),
               ),
             ),

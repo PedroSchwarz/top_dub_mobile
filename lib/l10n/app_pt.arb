@@ -186,5 +186,6 @@
   "placesReadMoreAbout": "Saiba mais sobre {name} na Wikipédia",
   "placesMap": "Mapa",
   "placesMapOf": "Mostrar {name} no mapa",
-  "placesAttribution": "Ordenados por quantas edições da Wikipédia cobrem cada lugar. Resumos e fotos da Wikipédia (CC BY-SA)."
+  "placesAttribution": "Ordenados por quantas edições da Wikipédia cobrem cada lugar. Resumos e fotos da Wikipédia (CC BY-SA).",
+  "placesShowAll": "Mostrar todas as categorias"
 }

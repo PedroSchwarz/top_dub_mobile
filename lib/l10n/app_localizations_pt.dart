@@ -703,4 +703,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get placesAttribution =>
       'Ordenados por quantas edições da Wikipédia cobrem cada lugar. Resumos e fotos da Wikipédia (CC BY-SA).';
+
+  @override
+  String get placesShowAll => 'Mostrar todas as categorias';
 }

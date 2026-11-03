@@ -17,6 +17,7 @@ class PlacesResults extends StatelessWidget {
     required this.failureDetail,
     required this.onRetry,
     required this.onOpenUrl,
+    this.onShowAll,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class PlacesResults extends StatelessWidget {
   final String? failureDetail;
   final VoidCallback onRetry;
   final ValueChanged<String> onOpenUrl;
+
+  /// Clears the category filter; null when no category is selected.
+  final VoidCallback? onShowAll;
 
   @override
   Widget build(BuildContext context) {
@@ -45,12 +49,25 @@ class PlacesResults extends StatelessWidget {
     }
 
     final loading = status == SearchStatus.loading;
+    if (result.results.isEmpty && !loading) {
+      return EmptyView(
+        icon: Icons.travel_explore_rounded,
+        message: l10n.placesEmpty,
+        actionLabel: onShowAll == null ? null : l10n.placesShowAll,
+        onAction: onShowAll,
+      );
+    }
+
     return Column(
       children: [
-        SizedBox(height: 4, child: loading ? LinearProgressIndicator(semanticsLabel: l10n.placesLoading) : null),
+        // Reserve the bar's height so results don't jump when it appears.
+        SizedBox(
+          height: 2,
+          child: loading ? LinearProgressIndicator(minHeight: 2, semanticsLabel: l10n.placesLoading) : null,
+        ),
         Expanded(
           child: ResponsiveCardList(
-            maxItemWidth: 400,
+            maxItemWidth: 420,
             header: _PlacesHeader(result: result),
             itemCount: result.results.length,
             itemBuilder: (context, i) {
@@ -77,17 +94,35 @@ class _PlacesHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final palette = context.palette;
     final text = context.textStyles;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Semantics(header: true, child: Text(l10n.placesSummary(result.total), style: text.titleMedium)),
-        const SizedBox(height: AppSpacing.xs),
-        Text(l10n.placesAttribution, style: text.bodySmall?.copyWith(color: context.palette.textMuted)),
-        if (result.results.isEmpty) ...[
-          const SizedBox(height: AppSpacing.xxl),
-          Text(l10n.placesEmpty, style: text.bodyLarge),
-        ],
+        const SizedBox(height: AppSpacing.md),
+        // Same collapsible "About this ranking" note as the rentals list.
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: palette.surfaceRaised,
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            border: Border.all(color: palette.border),
+          ),
+          child: ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            childrenPadding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
+            leading: Icon(Icons.info_outline_rounded, color: palette.info.solid, size: AppSizes.iconMd),
+            title: Text(l10n.notesTitle, style: text.labelLarge),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.placesAttribution, style: text.bodySmall?.copyWith(color: palette.textMuted)),
+              for (final note in result.notes) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(note, style: text.bodySmall?.copyWith(color: palette.textMuted)),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }

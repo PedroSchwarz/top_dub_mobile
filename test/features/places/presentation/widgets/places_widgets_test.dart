@@ -80,6 +80,8 @@ void main() {
       ),
     );
     await tester.tap(find.text('All of Ireland'));
+    // Categories sit in one sideways-scrolling row; bring the chip into view first.
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Nature'));
     await tester.tap(find.widgetWithText(ChoiceChip, 'Nature'));
     expect(queries, [
       const PlacesQuery(region: PlaceRegion.ireland),

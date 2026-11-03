@@ -28,19 +28,25 @@ class PlaceCard extends StatelessWidget {
     final summary = place.summary;
     final distance = place.distanceKm;
 
+    final facts = <({IconData icon, String label})>[
+      (icon: category.icon, label: category.label(l10n)),
+      if (distance != null) (icon: Icons.near_me_outlined, label: l10n.placesDistance(l10n.kilometres(distance))),
+    ];
+
     return Card(
-      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Stack(
             children: [
               AspectRatio(
-                aspectRatio: 3 / 2,
+                aspectRatio: 16 / 10,
                 child: image == null
                     ? ColoredBox(
                         color: palette.surfaceSunken,
-                        child: Icon(category.icon, size: AppSizes.iconXl, color: palette.textMuted),
+                        child: Center(
+                          child: Icon(category.icon, size: AppSizes.iconXl, color: palette.textMuted),
+                        ),
                       )
                     : NetworkPhoto(url: image, placeholderIcon: category.icon),
               ),
@@ -52,7 +58,7 @@ class PlaceCard extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.sm),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: MergeSemantics(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,15 +66,19 @@ class PlaceCard extends StatelessWidget {
                   Semantics(header: true, child: Text(place.name, style: text.titleLarge)),
                   const SizedBox(height: AppSpacing.sm),
                   Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.xs,
+                    spacing: AppSpacing.lg,
+                    runSpacing: AppSpacing.xs + 2,
                     children: [
-                      AppPill(label: category.label(l10n), icon: category.icon, outlined: true),
-                      if (distance != null)
-                        AppPill(
-                          label: l10n.placesDistance(l10n.kilometres(distance)),
-                          icon: Icons.near_me_outlined,
-                          outlined: true,
+                      for (final f in facts)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(f.icon, size: AppSizes.iconSm, color: palette.textMuted),
+                            const SizedBox(width: AppSpacing.xs + 2),
+                            Flexible(
+                              child: Text(f.label, style: text.bodySmall?.copyWith(color: palette.textMuted)),
+                            ),
+                          ],
                         ),
                     ],
                   ),
@@ -76,34 +86,35 @@ class PlaceCard extends StatelessWidget {
                     const SizedBox(height: AppSpacing.md),
                     Text(
                       summary,
-                      maxLines: 4,
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: text.bodyMedium?.copyWith(color: palette.textMuted),
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.lg),
                   _Popularity(place: place),
                 ],
               ),
             ),
           ),
+          const Divider(),
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.sm, 0, AppSpacing.sm, AppSpacing.sm),
-            child: Wrap(
-              alignment: WrapAlignment.end,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+            child: OverflowBar(
+              alignment: MainAxisAlignment.start,
               spacing: AppSpacing.xs,
               children: [
+                TextButton.icon(
+                  onPressed: onReadMore,
+                  icon: const Icon(Icons.arrow_outward_rounded, size: AppSizes.iconMd),
+                  label: Text(l10n.placesReadMore, semanticsLabel: l10n.placesReadMoreAbout(place.name)),
+                ),
                 if (onOpenMap != null)
                   TextButton.icon(
                     onPressed: onOpenMap,
-                    icon: const Icon(Icons.map_outlined),
+                    icon: const Icon(Icons.map_outlined, size: AppSizes.iconMd),
                     label: Text(l10n.placesMap, semanticsLabel: l10n.placesMapOf(place.name)),
                   ),
-                FilledButton.tonalIcon(
-                  onPressed: onReadMore,
-                  icon: const Icon(Icons.arrow_outward_rounded),
-                  label: Text(l10n.placesReadMore, semanticsLabel: l10n.placesReadMoreAbout(place.name)),
-                ),
               ],
             ),
           ),
@@ -126,11 +137,21 @@ class _Popularity extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.placesLanguages(place.languages),
-          style: context.textStyles.labelMedium?.copyWith(color: palette.textMuted),
+        Row(
+          children: [
+            ExcludeSemantics(
+              child: Icon(Icons.translate_rounded, size: AppSizes.iconSm, color: palette.textMuted),
+            ),
+            const SizedBox(width: AppSpacing.xs + 2),
+            Expanded(
+              child: Text(
+                l10n.placesLanguages(place.languages),
+                style: context.textStyles.labelMedium?.copyWith(color: palette.textMuted),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: AppSpacing.sm),
         // Visual only: the sentence above says the same thing.
         ExcludeSemantics(
           child: ClipRRect(
@@ -138,7 +159,7 @@ class _Popularity extends StatelessWidget {
             child: LinearProgressIndicator(
               value: place.popularity.clamp(0, 1).toDouble(),
               minHeight: 4,
-              color: palette.tone(Tone.info).solid,
+              color: context.colors.primary,
               backgroundColor: palette.surfaceSunken,
             ),
           ),

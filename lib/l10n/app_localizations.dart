@@ -1213,6 +1213,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ranked by how many Wikipedia language editions cover each place. Summaries and photos from Wikipedia (CC BY-SA).'**
   String get placesAttribution;
+
+  /// Empty-state action that clears the places category filter
+  ///
+  /// In en, this message translates to:
+  /// **'Show all categories'**
+  String get placesShowAll;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

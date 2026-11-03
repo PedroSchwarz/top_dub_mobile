@@ -934,5 +934,9 @@
   "placesAttribution": "Ranked by how many Wikipedia language editions cover each place. Summaries and photos from Wikipedia (CC BY-SA).",
   "@placesAttribution": {
     "description": "Note under the places header"
+  },
+  "placesShowAll": "Show all categories",
+  "@placesShowAll": {
+    "description": "Empty-state action that clears the places category filter"
   }
 }
