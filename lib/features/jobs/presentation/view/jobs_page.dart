@@ -14,10 +14,16 @@ import 'package:top_dub/features/jobs/presentation/widgets/job_results.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
 class JobsPage extends StatefulWidget {
-  const JobsPage({super.key});
+  const JobsPage({this.initialQuery, this.requestId, super.key});
 
   static const routeName = 'jobs';
   static const routePath = '/jobs';
+
+  /// Keywords to search straight away (deep link `/jobs?q=…`).
+  final String? initialQuery;
+
+  /// Distinguishes two requests for the same [initialQuery].
+  final String? requestId;
 
   @override
   State<JobsPage> createState() => _JobsPageState();
@@ -30,6 +36,35 @@ class _JobsPageState extends State<JobsPage> {
   void initState() {
     super.initState();
     _bloc = locator<JobsSearchBloc>(); // keywords are required, so wait for the user
+    _searchFromLink();
+  }
+
+  @override
+  void didUpdateWidget(JobsPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The tab stays alive, so a new link arrives here rather than in initState.
+    if (widget.initialQuery != oldWidget.initialQuery || widget.requestId != oldWidget.requestId) _searchFromLink();
+  }
+
+  /// Bumped when a link replaces the filters, so the side panel shows them.
+  int _panelVersion = 0;
+
+  void _searchFromLink() {
+    final query = widget.initialQuery?.trim() ?? '';
+    if (query.isEmpty) return;
+    final filters = _bloc.state.filters.copyWith(query: query);
+    _bloc.add(JobsSearchEvent.submitted(filters));
+    _linkedFilters = filters;
+    _panelVersion++;
+  }
+
+  /// The latest filters sent, read before the bloc has processed them.
+  JobFilters? _linkedFilters;
+
+  /// Re-runs the current query; completes when it finishes (drives the pull-to-refresh spinner).
+  Future<void> _refresh() {
+    _bloc.add(const JobsSearchEvent.retried());
+    return _bloc.stream.firstWhere((s) => !s.isLoading, orElse: () => _bloc.state);
   }
 
   @override
@@ -38,7 +73,10 @@ class _JobsPageState extends State<JobsPage> {
     super.dispose();
   }
 
-  void _submit(JobFilters filters) => _bloc.add(JobsSearchEvent.submitted(filters));
+  void _submit(JobFilters filters) {
+    _linkedFilters = filters;
+    _bloc.add(JobsSearchEvent.submitted(filters));
+  }
 
   Future<void> _openFiltersSheet() => showModalBottomSheet<void>(
     context: context,
@@ -100,6 +138,7 @@ class _JobsPageState extends State<JobsPage> {
             onRetry: () => _bloc.add(const JobsSearchEvent.retried()),
             onOpenUrl: (url) => openExternalUrl(context, url),
             onStartSearch: wide ? null : _openFiltersSheet,
+            onRefresh: state.filters.isValid ? _refresh : null,
           ),
         );
 
@@ -123,7 +162,11 @@ class _JobsPageState extends State<JobsPage> {
                     children: [
                       SizedBox(
                         width: AppSizes.sidePanelWidth,
-                        child: JobFiltersPanel(initialFilters: _bloc.state.filters, onSubmitted: _submit),
+                        child: JobFiltersPanel(
+                          key: ValueKey(_panelVersion),
+                          initialFilters: _linkedFilters ?? _bloc.state.filters,
+                          onSubmitted: _submit,
+                        ),
                       ),
                       const VerticalDivider(width: 1),
                       Expanded(child: results),

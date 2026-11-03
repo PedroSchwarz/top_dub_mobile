@@ -31,6 +31,12 @@ class _PlacesPageState extends State<PlacesPage> {
     _bloc = locator<PlacesBloc>()..add(const PlacesEvent.requested(PlacesQuery()));
   }
 
+  /// Re-runs the current query; completes when it finishes (drives the pull-to-refresh spinner).
+  Future<void> _refresh() {
+    _bloc.add(const PlacesEvent.retried());
+    return _bloc.stream.firstWhere((s) => !s.isLoading, orElse: () => _bloc.state);
+  }
+
   @override
   void dispose() {
     _bloc.close();
@@ -93,6 +99,7 @@ class _PlacesPageState extends State<PlacesPage> {
                   failureDetail: state.failureDetail,
                   onRetry: () => _bloc.add(const PlacesEvent.retried()),
                   onOpenUrl: (url) => openExternalUrl(context, url),
+                  onRefresh: _refresh,
                   onShowAll: state.query.category == null
                       ? null
                       : () => _bloc.add(PlacesEvent.requested(state.query.copyWith(category: null))),

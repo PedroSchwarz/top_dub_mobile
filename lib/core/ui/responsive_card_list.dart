@@ -35,6 +35,8 @@ class ResponsiveCardList extends StatelessWidget {
         final offset = header == null ? 0 : 1;
 
         return ListView.builder(
+          // Pull to refresh must work even when the cards fit on screen.
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: padding,
           itemCount: rows + offset,
           itemBuilder: (context, index) {

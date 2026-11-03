@@ -7,13 +7,22 @@ class _StatusLayout extends StatelessWidget {
 
   final List<Widget> children;
 
+  // Always scrollable and at least viewport-tall, so it works inside a RefreshIndicator.
   @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(AppSpacing.xxl),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Column(mainAxisSize: MainAxisSize.min, children: children),
+        constraints: BoxConstraints(
+          minHeight: constraints.hasBoundedHeight ? constraints.maxHeight - AppSpacing.xxl * 2 : 0,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(mainAxisSize: MainAxisSize.min, children: children),
+          ),
+        ),
       ),
     ),
   );
@@ -145,5 +154,19 @@ class EmptyView extends StatelessWidget {
         ],
       ],
     );
+  }
+}
+
+/// Pull to refresh around [child] when [onRefresh] is given; [child] as-is otherwise.
+class Refreshable extends StatelessWidget {
+  const Refreshable({required this.onRefresh, required this.child, super.key});
+
+  final RefreshCallback? onRefresh;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final onRefresh = this.onRefresh;
+    return onRefresh == null ? child : RefreshIndicator(onRefresh: onRefresh, child: child);
   }
 }

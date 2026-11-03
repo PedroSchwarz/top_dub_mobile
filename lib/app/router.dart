@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:top_dub/core/ui/app_shell.dart';
 import 'package:top_dub/core/ui/status_views.dart';
+import 'package:top_dub/features/home/presentation/view/home_page.dart';
 import 'package:top_dub/features/jobs/presentation/view/jobs_page.dart';
 import 'package:top_dub/features/news/presentation/view/news_page.dart';
 import 'package:top_dub/features/places/presentation/view/places_page.dart';
@@ -10,11 +11,14 @@ import 'package:top_dub/features/rentals/presentation/view/rentals_page.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
 GoRouter createRouter() => GoRouter(
-  initialLocation: RentalsPage.routePath,
+  initialLocation: HomePage.routePath,
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) => AppShell(navigationShell: navigationShell),
       branches: [
+        StatefulShellBranch(
+          routes: [GoRoute(name: HomePage.routeName, path: HomePage.routePath, builder: (_, _) => const HomePage())],
+        ),
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -35,7 +39,15 @@ GoRouter createRouter() => GoRouter(
           ],
         ),
         StatefulShellBranch(
-          routes: [GoRoute(name: JobsPage.routeName, path: JobsPage.routePath, builder: (_, _) => const JobsPage())],
+          routes: [
+            GoRoute(
+              name: JobsPage.routeName,
+              path: JobsPage.routePath,
+              // `?q=` (from the home search) runs that search; `at` tells repeats apart.
+              builder: (_, state) =>
+                  JobsPage(initialQuery: state.uri.queryParameters['q'], requestId: state.uri.queryParameters['at']),
+            ),
+          ],
         ),
         StatefulShellBranch(
           routes: [GoRoute(name: NewsPage.routeName, path: NewsPage.routePath, builder: (_, _) => const NewsPage())],

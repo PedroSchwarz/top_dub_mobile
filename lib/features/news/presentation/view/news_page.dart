@@ -43,7 +43,7 @@ class _NewsPageState extends State<NewsPage> {
 
   Future<void> _refresh() {
     _bloc.add(const NewsEvent.refreshed());
-    return _bloc.stream.firstWhere((s) => !s.isLoading);
+    return _bloc.stream.firstWhere((s) => !s.isLoading, orElse: () => _bloc.state);
   }
 
   void _onStatusChanged(BuildContext context, NewsState state) {

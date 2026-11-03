@@ -187,5 +187,19 @@
   "placesMap": "Mapa",
   "placesMapOf": "Mostrar {name} no mapa",
   "placesAttribution": "Ordenados por quantas edições da Wikipédia cobrem cada lugar. Resumos e fotos da Wikipédia (CC BY-SA).",
-  "placesShowAll": "Mostrar todas as categorias"
+  "placesShowAll": "Mostrar todas as categorias",
+  "navHome": "Início",
+  "homeGreetingMorning": "Bom dia",
+  "homeGreetingAfternoon": "Boa tarde",
+  "homeGreetingEvening": "Boa noite",
+  "homeSubtitle": "Veja o que está acontecendo em Dublin hoje.",
+  "homeTopRentals": "Melhores aluguéis",
+  "homeLatestNews": "Últimas notícias",
+  "homeFindJob": "Encontre seu próximo emprego",
+  "homeFindJobHint": "Pesquise em vários sites de vagas da Irlanda de uma vez.",
+  "homeJobExample": "ex.: desenvolvedor Flutter",
+  "homeSeeAll": "Ver tudo",
+  "homeSeeAllSection": "Ver tudo: {section}",
+  "homeSectionError": "Não foi possível carregar esta seção.",
+  "homeSectionEmpty": "Nada aqui ainda."
 }

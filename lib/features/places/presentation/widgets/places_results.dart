@@ -3,10 +3,12 @@ import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/errors/app_failure.dart';
 import 'package:top_dub/core/search_status.dart';
 import 'package:top_dub/core/ui/l10n_extensions.dart';
+import 'package:top_dub/core/ui/loading_card_list.dart';
 import 'package:top_dub/core/ui/responsive_card_list.dart';
 import 'package:top_dub/core/ui/status_views.dart';
 import 'package:top_dub/features/places/data/place_models.dart';
 import 'package:top_dub/features/places/presentation/widgets/place_card.dart';
+import 'package:top_dub/features/places/presentation/widgets/place_card_skeleton.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
 class PlacesResults extends StatelessWidget {
@@ -18,6 +20,7 @@ class PlacesResults extends StatelessWidget {
     required this.onRetry,
     required this.onOpenUrl,
     this.onShowAll,
+    this.onRefresh,
     super.key,
   });
 
@@ -31,6 +34,9 @@ class PlacesResults extends StatelessWidget {
   /// Clears the category filter; null when no category is selected.
   final VoidCallback? onShowAll;
 
+  /// Pull to refresh; completes when the reload finishes.
+  final RefreshCallback? onRefresh;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -38,23 +44,29 @@ class PlacesResults extends StatelessWidget {
 
     if (result == null) {
       return switch (status) {
-        SearchStatus.failure => ErrorView(
-          message: (failure ?? AppFailure.unknown).message(l10n),
-          detail: failureDetail,
-          retryLabel: l10n.retry,
-          onRetry: onRetry,
+        SearchStatus.failure => Refreshable(
+          onRefresh: onRefresh,
+          child: ErrorView(
+            message: (failure ?? AppFailure.unknown).message(l10n),
+            detail: failureDetail,
+            retryLabel: l10n.retry,
+            onRetry: onRetry,
+          ),
         ),
-        _ => LoadingView(message: l10n.placesLoading),
+        _ => LoadingCardList(message: l10n.placesLoading, maxItemWidth: 420, skeleton: const PlaceCardSkeleton()),
       };
     }
 
     final loading = status == SearchStatus.loading;
     if (result.results.isEmpty && !loading) {
-      return EmptyView(
-        icon: Icons.travel_explore_rounded,
-        message: l10n.placesEmpty,
-        actionLabel: onShowAll == null ? null : l10n.placesShowAll,
-        onAction: onShowAll,
+      return Refreshable(
+        onRefresh: onRefresh,
+        child: EmptyView(
+          icon: Icons.travel_explore_rounded,
+          message: l10n.placesEmpty,
+          actionLabel: onShowAll == null ? null : l10n.placesShowAll,
+          onAction: onShowAll,
+        ),
       );
     }
 
@@ -66,19 +78,22 @@ class PlacesResults extends StatelessWidget {
           child: loading ? LinearProgressIndicator(minHeight: 2, semanticsLabel: l10n.placesLoading) : null,
         ),
         Expanded(
-          child: ResponsiveCardList(
-            maxItemWidth: 420,
-            header: _PlacesHeader(result: result),
-            itemCount: result.results.length,
-            itemBuilder: (context, i) {
-              final place = result.results[i];
-              final maps = place.mapsUrl;
-              return PlaceCard(
-                place: place,
-                onReadMore: () => onOpenUrl(place.wikipediaUrl),
-                onOpenMap: maps == null ? null : () => onOpenUrl(maps),
-              );
-            },
+          child: Refreshable(
+            onRefresh: onRefresh,
+            child: ResponsiveCardList(
+              maxItemWidth: 420,
+              header: _PlacesHeader(result: result),
+              itemCount: result.results.length,
+              itemBuilder: (context, i) {
+                final place = result.results[i];
+                final maps = place.mapsUrl;
+                return PlaceCard(
+                  place: place,
+                  onReadMore: () => onOpenUrl(place.wikipediaUrl),
+                  onOpenMap: maps == null ? null : () => onOpenUrl(maps),
+                );
+              },
+            ),
           ),
         ),
       ],

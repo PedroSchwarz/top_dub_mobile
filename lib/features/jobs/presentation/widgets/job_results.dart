@@ -4,11 +4,13 @@ import 'package:top_dub/core/errors/app_failure.dart';
 import 'package:top_dub/core/search_status.dart';
 import 'package:top_dub/core/ui/form_layout.dart';
 import 'package:top_dub/core/ui/l10n_extensions.dart';
+import 'package:top_dub/core/ui/loading_card_list.dart';
 import 'package:top_dub/core/ui/responsive_card_list.dart';
 import 'package:top_dub/core/ui/status_views.dart';
 import 'package:top_dub/features/jobs/data/job_models.dart';
 import 'package:top_dub/features/jobs/presentation/widgets/job_labels.dart';
 import 'package:top_dub/features/jobs/presentation/widgets/job_tile.dart';
+import 'package:top_dub/features/jobs/presentation/widgets/job_tile_skeleton.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
 class JobResults extends StatelessWidget {
@@ -20,6 +22,7 @@ class JobResults extends StatelessWidget {
     required this.onRetry,
     required this.onOpenUrl,
     this.onStartSearch,
+    this.onRefresh,
     super.key,
   });
 
@@ -32,6 +35,9 @@ class JobResults extends StatelessWidget {
 
   /// Opens the filters; null when they are already on screen.
   final VoidCallback? onStartSearch;
+
+  /// Pull to refresh; null until a search has run.
+  final RefreshCallback? onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -46,13 +52,16 @@ class JobResults extends StatelessWidget {
           actionLabel: onStartSearch == null ? null : l10n.jobsStartSearch,
           onAction: onStartSearch,
         ),
-        SearchStatus.failure => ErrorView(
-          message: (failure ?? AppFailure.unknown).message(l10n),
-          detail: failureDetail,
-          retryLabel: l10n.retry,
-          onRetry: onRetry,
+        SearchStatus.failure => Refreshable(
+          onRefresh: onRefresh,
+          child: ErrorView(
+            message: (failure ?? AppFailure.unknown).message(l10n),
+            detail: failureDetail,
+            retryLabel: l10n.retry,
+            onRetry: onRetry,
+          ),
         ),
-        _ => LoadingView(message: l10n.jobsLoading),
+        _ => LoadingCardList(message: l10n.jobsLoading, maxItemWidth: 560, skeleton: const JobTileSkeleton()),
       };
     }
 
@@ -64,14 +73,17 @@ class JobResults extends StatelessWidget {
           child: loading ? LinearProgressIndicator(minHeight: 2, semanticsLabel: l10n.jobsLoading) : null,
         ),
         Expanded(
-          child: ResponsiveCardList(
-            maxItemWidth: 560,
-            header: _JobsHeader(result: result, onOpenUrl: onOpenUrl),
-            itemCount: result.results.length,
-            itemBuilder: (context, i) {
-              final job = result.results[i];
-              return JobTile(job: job, position: i + 1, onTap: () => onOpenUrl(job.url));
-            },
+          child: Refreshable(
+            onRefresh: onRefresh,
+            child: ResponsiveCardList(
+              maxItemWidth: 560,
+              header: _JobsHeader(result: result, onOpenUrl: onOpenUrl),
+              itemCount: result.results.length,
+              itemBuilder: (context, i) {
+                final job = result.results[i];
+                return JobTile(job: job, position: i + 1, onTap: () => onOpenUrl(job.url));
+              },
+            ),
           ),
         ),
       ],

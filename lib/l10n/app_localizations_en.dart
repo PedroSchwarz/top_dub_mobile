@@ -706,4 +706,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placesShowAll => 'Show all categories';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get homeGreetingMorning => 'Good morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String get homeSubtitle => 'Here\'s what\'s happening in Dublin today.';
+
+  @override
+  String get homeTopRentals => 'Top rentals';
+
+  @override
+  String get homeLatestNews => 'Latest news';
+
+  @override
+  String get homeFindJob => 'Find your next job';
+
+  @override
+  String get homeFindJobHint => 'Search several Irish job boards at once.';
+
+  @override
+  String get homeJobExample => 'e.g. Flutter developer';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String homeSeeAllSection(String section) {
+    return 'See all $section';
+  }
+
+  @override
+  String get homeSectionError => 'Couldn\'t load this section.';
+
+  @override
+  String get homeSectionEmpty => 'Nothing here yet.';
 }

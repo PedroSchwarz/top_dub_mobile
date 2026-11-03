@@ -938,5 +938,66 @@
   "placesShowAll": "Show all categories",
   "@placesShowAll": {
     "description": "Empty-state action that clears the places category filter"
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom navigation label for the home tab"
+  },
+  "homeGreetingMorning": "Good morning",
+  "@homeGreetingMorning": {
+    "description": "Home header before noon"
+  },
+  "homeGreetingAfternoon": "Good afternoon",
+  "@homeGreetingAfternoon": {
+    "description": "Home header from noon to 6pm"
+  },
+  "homeGreetingEvening": "Good evening",
+  "@homeGreetingEvening": {
+    "description": "Home header after 6pm"
+  },
+  "homeSubtitle": "Here's what's happening in Dublin today.",
+  "@homeSubtitle": {
+    "description": "Line under the home greeting"
+  },
+  "homeTopRentals": "Top rentals",
+  "@homeTopRentals": {
+    "description": "Home section: best-ranked rentals"
+  },
+  "homeLatestNews": "Latest news",
+  "@homeLatestNews": {
+    "description": "Home section: newest headlines"
+  },
+  "homeFindJob": "Find your next job",
+  "@homeFindJob": {
+    "description": "Home section: quick job search"
+  },
+  "homeFindJobHint": "Search several Irish job boards at once.",
+  "@homeFindJobHint": {
+    "description": "Explains the quick job search"
+  },
+  "homeJobExample": "e.g. Flutter developer",
+  "@homeJobExample": {
+    "description": "Hint inside the quick job search field"
+  },
+  "homeSeeAll": "See all",
+  "@homeSeeAll": {
+    "description": "Opens the full tab for a home section"
+  },
+  "homeSeeAllSection": "See all {section}",
+  "@homeSeeAllSection": {
+    "description": "Spoken label of a section's See all button",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSectionError": "Couldn't load this section.",
+  "@homeSectionError": {
+    "description": "Inline error inside one home section"
+  },
+  "homeSectionEmpty": "Nothing here yet.",
+  "@homeSectionEmpty": {
+    "description": "Shown when a home section has no items"
   }
 }

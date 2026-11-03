@@ -3,10 +3,12 @@ import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/errors/app_failure.dart';
 import 'package:top_dub/core/search_status.dart';
 import 'package:top_dub/core/ui/l10n_extensions.dart';
+import 'package:top_dub/core/ui/loading_card_list.dart';
 import 'package:top_dub/core/ui/responsive_card_list.dart';
 import 'package:top_dub/core/ui/status_views.dart';
 import 'package:top_dub/features/news/data/news_models.dart';
 import 'package:top_dub/features/news/presentation/widgets/article_card.dart';
+import 'package:top_dub/features/news/presentation/widgets/article_card_skeleton.dart';
 import 'package:top_dub/features/news/presentation/widgets/news_labels.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
@@ -41,22 +43,28 @@ class NewsResults extends StatelessWidget {
 
     if (result == null) {
       return switch (status) {
-        SearchStatus.failure => ErrorView(
-          message: (failure ?? AppFailure.unknown).message(l10n),
-          detail: failureDetail,
-          retryLabel: l10n.retry,
-          onRetry: onRetry,
+        SearchStatus.failure => Refreshable(
+          onRefresh: onRefresh,
+          child: ErrorView(
+            message: (failure ?? AppFailure.unknown).message(l10n),
+            detail: failureDetail,
+            retryLabel: l10n.retry,
+            onRetry: onRetry,
+          ),
         ),
-        _ => LoadingView(message: l10n.newsLoading),
+        _ => LoadingCardList(message: l10n.newsLoading, maxItemWidth: 420, skeleton: const ArticleCardSkeleton()),
       };
     }
 
     final loading = status == SearchStatus.loading;
     return Column(
       children: [
-        SizedBox(height: 4, child: loading ? LinearProgressIndicator(semanticsLabel: l10n.newsLoading) : null),
+        SizedBox(
+          height: 2,
+          child: loading ? LinearProgressIndicator(minHeight: 2, semanticsLabel: l10n.newsLoading) : null,
+        ),
         Expanded(
-          child: RefreshIndicator(
+          child: Refreshable(
             onRefresh: onRefresh,
             child: ResponsiveCardList(
               maxItemWidth: 420,

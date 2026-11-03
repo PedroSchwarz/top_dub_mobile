@@ -7,6 +7,7 @@ library;
 
 export 'components/app_pill.dart';
 export 'components/rank_badge.dart';
+export 'components/skeleton.dart';
 export 'components/theme_mode_button.dart';
 export 'theme/app_palette.dart';
 export 'theme/app_theme.dart';

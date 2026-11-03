@@ -22,6 +22,7 @@ class AppShell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final palette = context.palette;
     final destinations = [
+      (icon: Icons.home_outlined, selected: Icons.home_rounded, label: l10n.navHome),
       (icon: Icons.apartment_outlined, selected: Icons.apartment_rounded, label: l10n.navRentals),
       (icon: Icons.work_outline_rounded, selected: Icons.work_rounded, label: l10n.navJobs),
       (icon: Icons.newspaper_outlined, selected: Icons.newspaper_rounded, label: l10n.navNews),

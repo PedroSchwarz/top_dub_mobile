@@ -1219,6 +1219,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all categories'**
   String get placesShowAll;
+
+  /// Bottom navigation label for the home tab
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Home header before noon
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// Home header from noon to 6pm
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// Home header after 6pm
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGreetingEvening;
+
+  /// Line under the home greeting
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s what\'s happening in Dublin today.'**
+  String get homeSubtitle;
+
+  /// Home section: best-ranked rentals
+  ///
+  /// In en, this message translates to:
+  /// **'Top rentals'**
+  String get homeTopRentals;
+
+  /// Home section: newest headlines
+  ///
+  /// In en, this message translates to:
+  /// **'Latest news'**
+  String get homeLatestNews;
+
+  /// Home section: quick job search
+  ///
+  /// In en, this message translates to:
+  /// **'Find your next job'**
+  String get homeFindJob;
+
+  /// Explains the quick job search
+  ///
+  /// In en, this message translates to:
+  /// **'Search several Irish job boards at once.'**
+  String get homeFindJobHint;
+
+  /// Hint inside the quick job search field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Flutter developer'**
+  String get homeJobExample;
+
+  /// Opens the full tab for a home section
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// Spoken label of a section's See all button
+  ///
+  /// In en, this message translates to:
+  /// **'See all {section}'**
+  String homeSeeAllSection(String section);
+
+  /// Inline error inside one home section
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this section.'**
+  String get homeSectionError;
+
+  /// Shown when a home section has no items
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get homeSectionEmpty;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

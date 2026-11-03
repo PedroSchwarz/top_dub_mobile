@@ -34,6 +34,12 @@ class _RentalsPageState extends State<RentalsPage> {
     _bloc = locator<RentalsSearchBloc>()..add(const RentalsSearchEvent.submitted(RentalFilters()));
   }
 
+  /// Re-runs the current query; completes when it finishes (drives the pull-to-refresh spinner).
+  Future<void> _refresh() {
+    _bloc.add(const RentalsSearchEvent.retried());
+    return _bloc.stream.firstWhere((s) => !s.isLoading, orElse: () => _bloc.state);
+  }
+
   @override
   void dispose() {
     _bloc.close();
@@ -102,6 +108,7 @@ class _RentalsPageState extends State<RentalsPage> {
             onRetry: () => _bloc.add(const RentalsSearchEvent.retried()),
             onOpen: (ranked) => context.goNamed(RentalDetailPage.routeName, pathParameters: {'id': ranked.listing.id}),
             onEditFilters: wide ? null : _openFiltersSheet,
+            onRefresh: _refresh,
           ),
         );
 

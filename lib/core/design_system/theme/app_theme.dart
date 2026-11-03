@@ -273,6 +273,7 @@ abstract final class AppTheme {
         color: scheme.primary,
         linearTrackColor: palette.surfaceSunken,
         circularTrackColor: Colors.transparent,
+        refreshBackgroundColor: palette.surfaceRaised,
       ),
       sliderTheme: SliderThemeData(
         activeTrackColor: scheme.primary,

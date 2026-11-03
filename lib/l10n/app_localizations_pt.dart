@@ -706,4 +706,48 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get placesShowAll => 'Mostrar todas as categorias';
+
+  @override
+  String get navHome => 'Início';
+
+  @override
+  String get homeGreetingMorning => 'Bom dia';
+
+  @override
+  String get homeGreetingAfternoon => 'Boa tarde';
+
+  @override
+  String get homeGreetingEvening => 'Boa noite';
+
+  @override
+  String get homeSubtitle => 'Veja o que está acontecendo em Dublin hoje.';
+
+  @override
+  String get homeTopRentals => 'Melhores aluguéis';
+
+  @override
+  String get homeLatestNews => 'Últimas notícias';
+
+  @override
+  String get homeFindJob => 'Encontre seu próximo emprego';
+
+  @override
+  String get homeFindJobHint => 'Pesquise em vários sites de vagas da Irlanda de uma vez.';
+
+  @override
+  String get homeJobExample => 'ex.: desenvolvedor Flutter';
+
+  @override
+  String get homeSeeAll => 'Ver tudo';
+
+  @override
+  String homeSeeAllSection(String section) {
+    return 'Ver tudo: $section';
+  }
+
+  @override
+  String get homeSectionError => 'Não foi possível carregar esta seção.';
+
+  @override
+  String get homeSectionEmpty => 'Nada aqui ainda.';
 }

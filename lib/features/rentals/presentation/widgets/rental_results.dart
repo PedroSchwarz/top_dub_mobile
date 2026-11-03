@@ -3,10 +3,12 @@ import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/errors/app_failure.dart';
 import 'package:top_dub/core/search_status.dart';
 import 'package:top_dub/core/ui/l10n_extensions.dart';
+import 'package:top_dub/core/ui/loading_card_list.dart';
 import 'package:top_dub/core/ui/responsive_card_list.dart';
 import 'package:top_dub/core/ui/status_views.dart';
 import 'package:top_dub/features/rentals/data/rental_models.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/rental_card.dart';
+import 'package:top_dub/features/rentals/presentation/widgets/rental_card_skeleton.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
 
 class RentalResults extends StatelessWidget {
@@ -18,6 +20,7 @@ class RentalResults extends StatelessWidget {
     required this.onRetry,
     required this.onOpen,
     this.onEditFilters,
+    this.onRefresh,
     super.key,
   });
 
@@ -31,6 +34,9 @@ class RentalResults extends StatelessWidget {
   /// Null when the filters are already on screen (wide layouts).
   final VoidCallback? onEditFilters;
 
+  /// Pull to refresh; completes when the reload finishes.
+  final RefreshCallback? onRefresh;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -38,23 +44,33 @@ class RentalResults extends StatelessWidget {
 
     if (result == null) {
       return switch (status) {
-        SearchStatus.failure => ErrorView(
-          message: (failure ?? AppFailure.unknown).message(l10n),
-          detail: failureDetail,
-          retryLabel: l10n.retry,
-          onRetry: onRetry,
+        SearchStatus.failure => Refreshable(
+          onRefresh: onRefresh,
+          child: ErrorView(
+            message: (failure ?? AppFailure.unknown).message(l10n),
+            detail: failureDetail,
+            retryLabel: l10n.retry,
+            onRetry: onRetry,
+          ),
         ),
-        _ => LoadingView(message: l10n.rentalsLoading, hint: l10n.rentalsLoadingHint),
+        _ => LoadingCardList(
+          message: l10n.rentalsLoading,
+          hint: l10n.rentalsLoadingHint,
+          skeleton: const RentalCardSkeleton(),
+        ),
       };
     }
 
     final loading = status == SearchStatus.loading;
     if (result.results.isEmpty && !loading) {
-      return EmptyView(
-        icon: Icons.search_off,
-        message: l10n.rentalsEmpty,
-        actionLabel: onEditFilters == null ? null : l10n.editFilters,
-        onAction: onEditFilters,
+      return Refreshable(
+        onRefresh: onRefresh,
+        child: EmptyView(
+          icon: Icons.search_off,
+          message: l10n.rentalsEmpty,
+          actionLabel: onEditFilters == null ? null : l10n.editFilters,
+          onAction: onEditFilters,
+        ),
       );
     }
 
@@ -66,13 +82,16 @@ class RentalResults extends StatelessWidget {
           child: loading ? LinearProgressIndicator(minHeight: 2, semanticsLabel: l10n.rentalsUpdating) : null,
         ),
         Expanded(
-          child: ResponsiveCardList(
-            header: _ResultsHeader(result: result),
-            itemCount: result.results.length,
-            itemBuilder: (context, i) {
-              final ranked = result.results[i];
-              return RentalCard(ranked: ranked, onTap: () => onOpen(ranked));
-            },
+          child: Refreshable(
+            onRefresh: onRefresh,
+            child: ResponsiveCardList(
+              header: _ResultsHeader(result: result),
+              itemCount: result.results.length,
+              itemBuilder: (context, i) {
+                final ranked = result.results[i];
+                return RentalCard(ranked: ranked, onTap: () => onOpen(ranked));
+              },
+            ),
           ),
         ),
       ],
