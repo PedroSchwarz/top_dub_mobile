@@ -64,7 +64,7 @@ RankedListing get topListing => rentalResult.results.first;
 final jobSearchJson = <String, dynamic>{
   'filters': {'q': 'python', 'location': 'Dublin'},
   'total': 1,
-  'sources': {'linkedin': 'ok (1)', 'jooble': 'skipped: set JOOBLE_API_KEY'},
+  'sources': {'linkedin': 'ok (1)', 'indeed': 'error: HTTP 403'},
   'search_links': {'indeed': 'https://ie.indeed.com/jobs?q=python', 'glassdoor': 'https://www.glassdoor.ie/Job'},
   'results': [
     {
@@ -80,6 +80,27 @@ final jobSearchJson = <String, dynamic>{
 };
 
 JobSearchResult get jobResult => JobSearchResult.fromJson(jobSearchJson);
+
+/// Shaped like a real `GET /jobs/{id}` response.
+final jobDetailJson = <String, dynamic>{
+  'id': 'li-1',
+  'url': 'https://www.linkedin.com/jobs/view/1',
+  'title': 'Senior Python Engineer',
+  'company': 'Acme',
+  'location': 'Dublin, County Dublin, Ireland',
+  'description': 'About the role\nRequirements\n• 5+ years of Python\n• FastAPI',
+  'requirements': ['5+ years of Python', 'FastAPI'],
+  'responsibilities': ['Build APIs'],
+  'seniority': 'Mid-Senior level',
+  'employment_type': 'Full-time',
+  'job_function': null,
+  'industries': 'Software Development',
+  'applicants': '66 applicants',
+  'posted_ago': '1 day ago',
+  'salary': null,
+};
+
+JobDetail get jobDetail => JobDetail.fromJson(jobDetailJson);
 
 /// Shaped like a real `GET /news` response.
 final newsJson = <String, dynamic>{

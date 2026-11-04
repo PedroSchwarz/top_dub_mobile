@@ -27,6 +27,9 @@ _Listing _$ListingFromJson(Map<String, dynamic> json) => _Listing(
   deposit: (json['deposit'] as num?)?.toDouble(),
   availableFrom: json['available_from'] as String?,
   photo: json['photo'] as String?,
+  photos:
+      (json['photos'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
   listedAt: json['listed_at'] as String?,
   lat: (json['lat'] as num?)?.toDouble(),
   lon: (json['lon'] as num?)?.toDouble(),
@@ -51,6 +54,7 @@ Map<String, dynamic> _$ListingToJson(_Listing instance) => <String, dynamic>{
   'deposit': instance.deposit,
   'available_from': instance.availableFrom,
   'photo': instance.photo,
+  'photos': instance.photos,
   'listed_at': instance.listedAt,
   'lat': instance.lat,
   'lon': instance.lon,

@@ -6,7 +6,7 @@ import 'package:top_dub/core/ui/l10n_extensions.dart';
 import 'package:top_dub/core/ui/markdown_text.dart';
 import 'package:top_dub/features/rentals/data/rental_models.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/listing_facts.dart';
-import 'package:top_dub/features/rentals/presentation/widgets/rental_card.dart';
+import 'package:top_dub/features/rentals/presentation/widgets/listing_photo_gallery.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/rental_labels.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/score_badge.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/score_breakdown_view.dart';
@@ -71,6 +71,7 @@ class _MainColumn extends StatelessWidget {
     final palette = context.palette;
     final text = context.textStyles;
     final listing = ranked.listing;
+    final photos = listing.photos.isNotEmpty ? listing.photos : [?listing.photo];
 
     final extraFacts = <String>[
       if (listing.deposit != null) l10n.deposit(l10n.euros(listing.deposit!)),
@@ -89,14 +90,8 @@ class _MainColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (listing.photo != null) ...[
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadii.xl),
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: ListingPhoto(url: listing.photo!, semanticLabel: l10n.listingPhoto(listing.address)),
-            ),
-          ),
+        if (photos.isNotEmpty) ...[
+          ListingPhotoGallery(photos: photos, address: listing.address),
           const SizedBox(height: AppSpacing.xxl),
         ],
         Align(

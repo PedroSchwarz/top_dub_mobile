@@ -59,3 +59,48 @@ Map<String, dynamic> _$JobSearchResultToJson(_JobSearchResult instance) =>
       'search_links': instance.searchLinks,
       'results': instance.results.map((e) => e.toJson()).toList(),
     };
+
+_JobDetail _$JobDetailFromJson(Map<String, dynamic> json) => _JobDetail(
+  id: json['id'] as String,
+  url: json['url'] as String,
+  title: json['title'] as String?,
+  company: json['company'] as String?,
+  location: json['location'] as String?,
+  description: json['description'] as String? ?? '',
+  requirements:
+      (json['requirements'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  responsibilities:
+      (json['responsibilities'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  seniority: json['seniority'] as String?,
+  employmentType: json['employment_type'] as String?,
+  jobFunction: json['job_function'] as String?,
+  industries: json['industries'] as String?,
+  applicants: json['applicants'] as String?,
+  postedAgo: json['posted_ago'] as String?,
+  salary: json['salary'] as String?,
+);
+
+Map<String, dynamic> _$JobDetailToJson(_JobDetail instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'url': instance.url,
+      'title': instance.title,
+      'company': instance.company,
+      'location': instance.location,
+      'description': instance.description,
+      'requirements': instance.requirements,
+      'responsibilities': instance.responsibilities,
+      'seniority': instance.seniority,
+      'employment_type': instance.employmentType,
+      'job_function': instance.jobFunction,
+      'industries': instance.industries,
+      'applicants': instance.applicants,
+      'posted_ago': instance.postedAgo,
+      'salary': instance.salary,
+    };

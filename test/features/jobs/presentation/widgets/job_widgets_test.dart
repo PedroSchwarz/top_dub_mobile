@@ -13,7 +13,9 @@ void main() {
   testWidgets('keywords are required and the error is shown as text', (tester) async {
     JobFilters? submitted;
     await tester.pumpApp(
-      Scaffold(body: JobFiltersPanel(initialFilters: const JobFilters(), onSubmitted: (f) => submitted = f)),
+      Scaffold(
+        body: JobFiltersPanel(initialFilters: const JobFilters(), onSubmitted: (f) => submitted = f),
+      ),
       size: const Size(400, 2000),
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Search'));
@@ -29,8 +31,9 @@ void main() {
     expect(submitted?.workplace, {Workplace.remote});
   });
 
-  testWidgets('results show source status, outside links and open job URLs', (tester) async {
+  testWidgets('results show source status, outside links and open job details', (tester) async {
     final opened = <String>[];
+    final shown = <String>[];
     await tester.pumpApp(
       Scaffold(
         body: JobResults(
@@ -40,16 +43,18 @@ void main() {
           failureDetail: null,
           onRetry: () {},
           onOpenUrl: opened.add,
+          onOpenJob: (job) => shown.add(job.id),
         ),
       ),
     );
     expect(find.text('1 job, newest first'), findsOneWidget);
     expect(find.text('LinkedIn: ok (1)'), findsOneWidget);
-    expect(find.text('Jooble: skipped: set JOOBLE_API_KEY'), findsOneWidget);
+    expect(find.text('Indeed: error: HTTP 403'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ActionChip, 'Indeed'));
     await tester.tap(find.byType(JobTile));
-    expect(opened, ['https://ie.indeed.com/jobs?q=python', 'https://www.linkedin.com/jobs/view/1']);
+    expect(opened, ['https://ie.indeed.com/jobs?q=python']);
+    expect(shown, ['li-1']);
   });
 
   testWidgets('job tile meets accessibility guidelines', (tester) async {

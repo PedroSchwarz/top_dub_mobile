@@ -21,6 +21,7 @@ class JobResults extends StatelessWidget {
     required this.failureDetail,
     required this.onRetry,
     required this.onOpenUrl,
+    required this.onOpenJob,
     this.onStartSearch,
     this.onRefresh,
     super.key,
@@ -32,6 +33,9 @@ class JobResults extends StatelessWidget {
   final String? failureDetail;
   final VoidCallback onRetry;
   final ValueChanged<String> onOpenUrl;
+
+  /// Shows a job's full details.
+  final ValueChanged<Job> onOpenJob;
 
   /// Opens the filters; null when they are already on screen.
   final VoidCallback? onStartSearch;
@@ -81,7 +85,7 @@ class JobResults extends StatelessWidget {
               itemCount: result.results.length,
               itemBuilder: (context, i) {
                 final job = result.results[i];
-                return JobTile(job: job, position: i + 1, onTap: () => onOpenUrl(job.url));
+                return JobTile(job: job, position: i + 1, onTap: () => onOpenJob(job));
               },
             ),
           ),

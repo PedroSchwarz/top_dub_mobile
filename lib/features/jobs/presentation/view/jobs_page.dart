@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:top_dub/app/di/locator.dart';
 import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/search_status.dart';
@@ -9,6 +10,7 @@ import 'package:top_dub/core/ui/l10n_extensions.dart';
 import 'package:top_dub/core/ui/open_url.dart';
 import 'package:top_dub/features/jobs/data/job_filters.dart';
 import 'package:top_dub/features/jobs/presentation/bloc/jobs_search_bloc.dart';
+import 'package:top_dub/features/jobs/presentation/view/job_detail_page.dart';
 import 'package:top_dub/features/jobs/presentation/widgets/job_filters_panel.dart';
 import 'package:top_dub/features/jobs/presentation/widgets/job_results.dart';
 import 'package:top_dub/l10n/app_localizations.dart';
@@ -137,6 +139,7 @@ class _JobsPageState extends State<JobsPage> {
             failureDetail: state.failureDetail,
             onRetry: () => _bloc.add(const JobsSearchEvent.retried()),
             onOpenUrl: (url) => openExternalUrl(context, url),
+            onOpenJob: (job) => context.goNamed(JobDetailPage.routeName, pathParameters: {'id': job.id}),
             onStartSearch: wide ? null : _openFiltersSheet,
             onRefresh: state.filters.isValid ? _refresh : null,
           ),

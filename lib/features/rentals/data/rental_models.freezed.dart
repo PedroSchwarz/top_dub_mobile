@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Listing {
 
- String get id; String get source; String get url; String get address; String? get locality; String? get eircode; String? get propertyType; double? get priceMonthly; int? get beds; int? get baths; String? get ber; String? get agent; bool get isPrivateLandlord; String get description; List<String> get features; double? get deposit; String? get availableFrom; String? get photo; String? get listedAt; double? get lat; double? get lon;
+ String get id; String get source; String get url; String get address; String? get locality; String? get eircode; String? get propertyType; double? get priceMonthly; int? get beds; int? get baths; String? get ber; String? get agent; bool get isPrivateLandlord; String get description; List<String> get features; double? get deposit; String? get availableFrom; String? get photo;/// Every photo of the property, full size, cover first.
+ List<String> get photos; String? get listedAt; double? get lat; double? get lon;
 /// Create a copy of Listing
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $ListingCopyWith<Listing> get copyWith => _$ListingCopyWithImpl<Listing>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Listing&&(identical(other.id, id) || other.id == id)&&(identical(other.source, source) || other.source == source)&&(identical(other.url, url) || other.url == url)&&(identical(other.address, address) || other.address == address)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.eircode, eircode) || other.eircode == eircode)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.priceMonthly, priceMonthly) || other.priceMonthly == priceMonthly)&&(identical(other.beds, beds) || other.beds == beds)&&(identical(other.baths, baths) || other.baths == baths)&&(identical(other.ber, ber) || other.ber == ber)&&(identical(other.agent, agent) || other.agent == agent)&&(identical(other.isPrivateLandlord, isPrivateLandlord) || other.isPrivateLandlord == isPrivateLandlord)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.features, features)&&(identical(other.deposit, deposit) || other.deposit == deposit)&&(identical(other.availableFrom, availableFrom) || other.availableFrom == availableFrom)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.listedAt, listedAt) || other.listedAt == listedAt)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lon, lon) || other.lon == lon));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Listing&&(identical(other.id, id) || other.id == id)&&(identical(other.source, source) || other.source == source)&&(identical(other.url, url) || other.url == url)&&(identical(other.address, address) || other.address == address)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.eircode, eircode) || other.eircode == eircode)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.priceMonthly, priceMonthly) || other.priceMonthly == priceMonthly)&&(identical(other.beds, beds) || other.beds == beds)&&(identical(other.baths, baths) || other.baths == baths)&&(identical(other.ber, ber) || other.ber == ber)&&(identical(other.agent, agent) || other.agent == agent)&&(identical(other.isPrivateLandlord, isPrivateLandlord) || other.isPrivateLandlord == isPrivateLandlord)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.features, features)&&(identical(other.deposit, deposit) || other.deposit == deposit)&&(identical(other.availableFrom, availableFrom) || other.availableFrom == availableFrom)&&(identical(other.photo, photo) || other.photo == photo)&&const DeepCollectionEquality().equals(other.photos, photos)&&(identical(other.listedAt, listedAt) || other.listedAt == listedAt)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lon, lon) || other.lon == lon));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,source,url,address,locality,eircode,propertyType,priceMonthly,beds,baths,ber,agent,isPrivateLandlord,description,const DeepCollectionEquality().hash(features),deposit,availableFrom,photo,listedAt,lat,lon]);
+int get hashCode => Object.hashAll([runtimeType,id,source,url,address,locality,eircode,propertyType,priceMonthly,beds,baths,ber,agent,isPrivateLandlord,description,const DeepCollectionEquality().hash(features),deposit,availableFrom,photo,const DeepCollectionEquality().hash(photos),listedAt,lat,lon]);
 
 @override
 String toString() {
-  return 'Listing(id: $id, source: $source, url: $url, address: $address, locality: $locality, eircode: $eircode, propertyType: $propertyType, priceMonthly: $priceMonthly, beds: $beds, baths: $baths, ber: $ber, agent: $agent, isPrivateLandlord: $isPrivateLandlord, description: $description, features: $features, deposit: $deposit, availableFrom: $availableFrom, photo: $photo, listedAt: $listedAt, lat: $lat, lon: $lon)';
+  return 'Listing(id: $id, source: $source, url: $url, address: $address, locality: $locality, eircode: $eircode, propertyType: $propertyType, priceMonthly: $priceMonthly, beds: $beds, baths: $baths, ber: $ber, agent: $agent, isPrivateLandlord: $isPrivateLandlord, description: $description, features: $features, deposit: $deposit, availableFrom: $availableFrom, photo: $photo, photos: $photos, listedAt: $listedAt, lat: $lat, lon: $lon)';
 }
 
 
@@ -48,7 +49,7 @@ abstract mixin class $ListingCopyWith<$Res>  {
   factory $ListingCopyWith(Listing value, $Res Function(Listing) _then) = _$ListingCopyWithImpl;
 @useResult
 $Res call({
- String id, String source, String url, String address, String? locality, String? eircode, String? propertyType, double? priceMonthly, int? beds, int? baths, String? ber, String? agent, bool isPrivateLandlord, String description, List<String> features, double? deposit, String? availableFrom, String? photo, String? listedAt, double? lat, double? lon
+ String id, String source, String url, String address, String? locality, String? eircode, String? propertyType, double? priceMonthly, int? beds, int? baths, String? ber, String? agent, bool isPrivateLandlord, String description, List<String> features, double? deposit, String? availableFrom, String? photo, List<String> photos, String? listedAt, double? lat, double? lon
 });
 
 
@@ -65,7 +66,7 @@ class _$ListingCopyWithImpl<$Res>
 
 /// Create a copy of Listing
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? source = null,Object? url = null,Object? address = null,Object? locality = freezed,Object? eircode = freezed,Object? propertyType = freezed,Object? priceMonthly = freezed,Object? beds = freezed,Object? baths = freezed,Object? ber = freezed,Object? agent = freezed,Object? isPrivateLandlord = null,Object? description = null,Object? features = null,Object? deposit = freezed,Object? availableFrom = freezed,Object? photo = freezed,Object? listedAt = freezed,Object? lat = freezed,Object? lon = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? source = null,Object? url = null,Object? address = null,Object? locality = freezed,Object? eircode = freezed,Object? propertyType = freezed,Object? priceMonthly = freezed,Object? beds = freezed,Object? baths = freezed,Object? ber = freezed,Object? agent = freezed,Object? isPrivateLandlord = null,Object? description = null,Object? features = null,Object? deposit = freezed,Object? availableFrom = freezed,Object? photo = freezed,Object? photos = null,Object? listedAt = freezed,Object? lat = freezed,Object? lon = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
@@ -85,7 +86,8 @@ as String,features: null == features ? _self.features : features // ignore: cast
 as List<String>,deposit: freezed == deposit ? _self.deposit : deposit // ignore: cast_nullable_to_non_nullable
 as double?,availableFrom: freezed == availableFrom ? _self.availableFrom : availableFrom // ignore: cast_nullable_to_non_nullable
 as String?,photo: freezed == photo ? _self.photo : photo // ignore: cast_nullable_to_non_nullable
-as String?,listedAt: freezed == listedAt ? _self.listedAt : listedAt // ignore: cast_nullable_to_non_nullable
+as String?,photos: null == photos ? _self.photos : photos // ignore: cast_nullable_to_non_nullable
+as List<String>,listedAt: freezed == listedAt ? _self.listedAt : listedAt // ignore: cast_nullable_to_non_nullable
 as String?,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
 as double?,lon: freezed == lon ? _self.lon : lon // ignore: cast_nullable_to_non_nullable
 as double?,
@@ -100,7 +102,7 @@ as double?,
 @JsonSerializable()
 
 class _Listing implements Listing {
-  const _Listing({required this.id, required this.source, required this.url, required this.address, this.locality, this.eircode, this.propertyType, this.priceMonthly, this.beds, this.baths, this.ber, this.agent, this.isPrivateLandlord = false, this.description = '', final  List<String> features = const <String>[], this.deposit, this.availableFrom, this.photo, this.listedAt, this.lat, this.lon}): _features = features;
+  const _Listing({required this.id, required this.source, required this.url, required this.address, this.locality, this.eircode, this.propertyType, this.priceMonthly, this.beds, this.baths, this.ber, this.agent, this.isPrivateLandlord = false, this.description = '', final  List<String> features = const <String>[], this.deposit, this.availableFrom, this.photo, final  List<String> photos = const <String>[], this.listedAt, this.lat, this.lon}): _features = features,_photos = photos;
   factory _Listing.fromJson(Map<String, dynamic> json) => _$ListingFromJson(json);
 
 @override final  String id;
@@ -127,6 +129,15 @@ class _Listing implements Listing {
 @override final  double? deposit;
 @override final  String? availableFrom;
 @override final  String? photo;
+/// Every photo of the property, full size, cover first.
+ final  List<String> _photos;
+/// Every photo of the property, full size, cover first.
+@override@JsonKey() List<String> get photos {
+  if (_photos is EqualUnmodifiableListView) return _photos;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_photos);
+}
+
 @override final  String? listedAt;
 @override final  double? lat;
 @override final  double? lon;
@@ -144,16 +155,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Listing&&(identical(other.id, id) || other.id == id)&&(identical(other.source, source) || other.source == source)&&(identical(other.url, url) || other.url == url)&&(identical(other.address, address) || other.address == address)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.eircode, eircode) || other.eircode == eircode)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.priceMonthly, priceMonthly) || other.priceMonthly == priceMonthly)&&(identical(other.beds, beds) || other.beds == beds)&&(identical(other.baths, baths) || other.baths == baths)&&(identical(other.ber, ber) || other.ber == ber)&&(identical(other.agent, agent) || other.agent == agent)&&(identical(other.isPrivateLandlord, isPrivateLandlord) || other.isPrivateLandlord == isPrivateLandlord)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._features, _features)&&(identical(other.deposit, deposit) || other.deposit == deposit)&&(identical(other.availableFrom, availableFrom) || other.availableFrom == availableFrom)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.listedAt, listedAt) || other.listedAt == listedAt)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lon, lon) || other.lon == lon));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Listing&&(identical(other.id, id) || other.id == id)&&(identical(other.source, source) || other.source == source)&&(identical(other.url, url) || other.url == url)&&(identical(other.address, address) || other.address == address)&&(identical(other.locality, locality) || other.locality == locality)&&(identical(other.eircode, eircode) || other.eircode == eircode)&&(identical(other.propertyType, propertyType) || other.propertyType == propertyType)&&(identical(other.priceMonthly, priceMonthly) || other.priceMonthly == priceMonthly)&&(identical(other.beds, beds) || other.beds == beds)&&(identical(other.baths, baths) || other.baths == baths)&&(identical(other.ber, ber) || other.ber == ber)&&(identical(other.agent, agent) || other.agent == agent)&&(identical(other.isPrivateLandlord, isPrivateLandlord) || other.isPrivateLandlord == isPrivateLandlord)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._features, _features)&&(identical(other.deposit, deposit) || other.deposit == deposit)&&(identical(other.availableFrom, availableFrom) || other.availableFrom == availableFrom)&&(identical(other.photo, photo) || other.photo == photo)&&const DeepCollectionEquality().equals(other._photos, _photos)&&(identical(other.listedAt, listedAt) || other.listedAt == listedAt)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lon, lon) || other.lon == lon));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,source,url,address,locality,eircode,propertyType,priceMonthly,beds,baths,ber,agent,isPrivateLandlord,description,const DeepCollectionEquality().hash(_features),deposit,availableFrom,photo,listedAt,lat,lon]);
+int get hashCode => Object.hashAll([runtimeType,id,source,url,address,locality,eircode,propertyType,priceMonthly,beds,baths,ber,agent,isPrivateLandlord,description,const DeepCollectionEquality().hash(_features),deposit,availableFrom,photo,const DeepCollectionEquality().hash(_photos),listedAt,lat,lon]);
 
 @override
 String toString() {
-  return 'Listing(id: $id, source: $source, url: $url, address: $address, locality: $locality, eircode: $eircode, propertyType: $propertyType, priceMonthly: $priceMonthly, beds: $beds, baths: $baths, ber: $ber, agent: $agent, isPrivateLandlord: $isPrivateLandlord, description: $description, features: $features, deposit: $deposit, availableFrom: $availableFrom, photo: $photo, listedAt: $listedAt, lat: $lat, lon: $lon)';
+  return 'Listing(id: $id, source: $source, url: $url, address: $address, locality: $locality, eircode: $eircode, propertyType: $propertyType, priceMonthly: $priceMonthly, beds: $beds, baths: $baths, ber: $ber, agent: $agent, isPrivateLandlord: $isPrivateLandlord, description: $description, features: $features, deposit: $deposit, availableFrom: $availableFrom, photo: $photo, photos: $photos, listedAt: $listedAt, lat: $lat, lon: $lon)';
 }
 
 
@@ -164,7 +175,7 @@ abstract mixin class _$ListingCopyWith<$Res> implements $ListingCopyWith<$Res> {
   factory _$ListingCopyWith(_Listing value, $Res Function(_Listing) _then) = __$ListingCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String source, String url, String address, String? locality, String? eircode, String? propertyType, double? priceMonthly, int? beds, int? baths, String? ber, String? agent, bool isPrivateLandlord, String description, List<String> features, double? deposit, String? availableFrom, String? photo, String? listedAt, double? lat, double? lon
+ String id, String source, String url, String address, String? locality, String? eircode, String? propertyType, double? priceMonthly, int? beds, int? baths, String? ber, String? agent, bool isPrivateLandlord, String description, List<String> features, double? deposit, String? availableFrom, String? photo, List<String> photos, String? listedAt, double? lat, double? lon
 });
 
 
@@ -181,7 +192,7 @@ class __$ListingCopyWithImpl<$Res>
 
 /// Create a copy of Listing
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? source = null,Object? url = null,Object? address = null,Object? locality = freezed,Object? eircode = freezed,Object? propertyType = freezed,Object? priceMonthly = freezed,Object? beds = freezed,Object? baths = freezed,Object? ber = freezed,Object? agent = freezed,Object? isPrivateLandlord = null,Object? description = null,Object? features = null,Object? deposit = freezed,Object? availableFrom = freezed,Object? photo = freezed,Object? listedAt = freezed,Object? lat = freezed,Object? lon = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? source = null,Object? url = null,Object? address = null,Object? locality = freezed,Object? eircode = freezed,Object? propertyType = freezed,Object? priceMonthly = freezed,Object? beds = freezed,Object? baths = freezed,Object? ber = freezed,Object? agent = freezed,Object? isPrivateLandlord = null,Object? description = null,Object? features = null,Object? deposit = freezed,Object? availableFrom = freezed,Object? photo = freezed,Object? photos = null,Object? listedAt = freezed,Object? lat = freezed,Object? lon = freezed,}) {
   return _then(_Listing(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
@@ -201,7 +212,8 @@ as String,features: null == features ? _self._features : features // ignore: cas
 as List<String>,deposit: freezed == deposit ? _self.deposit : deposit // ignore: cast_nullable_to_non_nullable
 as double?,availableFrom: freezed == availableFrom ? _self.availableFrom : availableFrom // ignore: cast_nullable_to_non_nullable
 as String?,photo: freezed == photo ? _self.photo : photo // ignore: cast_nullable_to_non_nullable
-as String?,listedAt: freezed == listedAt ? _self.listedAt : listedAt // ignore: cast_nullable_to_non_nullable
+as String?,photos: null == photos ? _self._photos : photos // ignore: cast_nullable_to_non_nullable
+as List<String>,listedAt: freezed == listedAt ? _self.listedAt : listedAt // ignore: cast_nullable_to_non_nullable
 as String?,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
 as double?,lon: freezed == lon ? _self.lon : lon // ignore: cast_nullable_to_non_nullable
 as double?,

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:top_dub/core/ui/app_shell.dart';
 import 'package:top_dub/core/ui/status_views.dart';
 import 'package:top_dub/features/home/presentation/view/home_page.dart';
+import 'package:top_dub/features/jobs/presentation/view/job_detail_page.dart';
 import 'package:top_dub/features/jobs/presentation/view/jobs_page.dart';
 import 'package:top_dub/features/news/presentation/view/news_page.dart';
 import 'package:top_dub/features/places/presentation/view/places_page.dart';
@@ -46,6 +47,16 @@ GoRouter createRouter() => GoRouter(
               // `?q=` (from the home search) runs that search; `at` tells repeats apart.
               builder: (_, state) =>
                   JobsPage(initialQuery: state.uri.queryParameters['q'], requestId: state.uri.queryParameters['at']),
+              routes: [
+                GoRoute(
+                  name: JobDetailPage.routeName,
+                  path: JobDetailPage.routePath,
+                  builder: (_, state) {
+                    final id = state.pathParameters['id']!;
+                    return JobDetailPage(key: ValueKey(id), jobId: id);
+                  },
+                ),
+              ],
             ),
           ],
         ),

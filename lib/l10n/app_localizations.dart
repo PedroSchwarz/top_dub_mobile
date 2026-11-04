@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// Initial state
   ///
   /// In en, this message translates to:
-  /// **'Search LinkedIn and Jooble for jobs in Ireland.'**
+  /// **'Search LinkedIn for jobs in Ireland.'**
   String get jobsIdle;
 
   /// Button
@@ -971,7 +971,7 @@ abstract class AppLocalizations {
   /// Semantics hint for a job tile
   ///
   /// In en, this message translates to:
-  /// **'Opens in your browser'**
+  /// **'Shows the full job details'**
   String get openJob;
 
   /// Tooltip of the light/dark mode menu
@@ -1303,6 +1303,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing here yet.'**
   String get homeSectionEmpty;
+
+  /// Status while a job's full posting loads
+  ///
+  /// In en, this message translates to:
+  /// **'Loading job details…'**
+  String get jobDetailLoading;
+
+  /// Job detail section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Requirements'**
+  String get jobRequirementsTitle;
+
+  /// Job detail section heading
+  ///
+  /// In en, this message translates to:
+  /// **'Responsibilities'**
+  String get jobResponsibilitiesTitle;
+
+  /// Tooltip of the gallery's back button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous photo'**
+  String get previousPhoto;
+
+  /// Tooltip of the gallery's forward button
+  ///
+  /// In en, this message translates to:
+  /// **'Next photo'**
+  String get nextPhoto;
+
+  /// Button that opens the original job posting
+  ///
+  /// In en, this message translates to:
+  /// **'Open on {site}'**
+  String openOnSite(String site);
+
+  /// Job criterion from LinkedIn
+  ///
+  /// In en, this message translates to:
+  /// **'Seniority: {value}'**
+  String jobSeniority(String value);
+
+  /// Job criterion from LinkedIn
+  ///
+  /// In en, this message translates to:
+  /// **'Employment type: {value}'**
+  String jobEmploymentType(String value);
+
+  /// Job criterion from LinkedIn
+  ///
+  /// In en, this message translates to:
+  /// **'Function: {value}'**
+  String jobFunction(String value);
+
+  /// Job criterion from LinkedIn
+  ///
+  /// In en, this message translates to:
+  /// **'Industry: {value}'**
+  String jobIndustries(String value);
+
+  /// Screen-reader label of one photo in a listing gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {index} of {count} of {address}'**
+  String listingPhotoOf(int index, int count, String address);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -43,7 +43,6 @@ extension JobTypeLabel on JobType {
 String siteName(String key) =>
     const {
       'linkedin': 'LinkedIn',
-      'jooble': 'Jooble',
       'indeed': 'Indeed',
       'irishjobs': 'IrishJobs',
       'jobs_ie': 'Jobs.ie',

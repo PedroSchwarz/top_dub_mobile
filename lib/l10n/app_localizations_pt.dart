@@ -402,7 +402,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get jobsTitle => 'Empregos na Irlanda';
 
   @override
-  String get jobsIdle => 'Busque vagas na Irlanda no LinkedIn e no Jooble.';
+  String get jobsIdle => 'Busque vagas na Irlanda no LinkedIn.';
 
   @override
   String get jobsStartSearch => 'Começar uma busca';
@@ -537,7 +537,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get openJob => 'Abre no navegador';
+  String get openJob => 'Mostra os detalhes da vaga';
 
   @override
   String get themeTooltip => 'Aparência';
@@ -750,4 +750,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeSectionEmpty => 'Nada aqui ainda.';
+
+  @override
+  String get jobDetailLoading => 'Carregando detalhes da vaga…';
+
+  @override
+  String get jobRequirementsTitle => 'Requisitos';
+
+  @override
+  String get jobResponsibilitiesTitle => 'Responsabilidades';
+
+  @override
+  String get previousPhoto => 'Foto anterior';
+
+  @override
+  String get nextPhoto => 'Próxima foto';
+
+  @override
+  String openOnSite(String site) {
+    return 'Abrir no $site';
+  }
+
+  @override
+  String jobSeniority(String value) {
+    return 'Senioridade: $value';
+  }
+
+  @override
+  String jobEmploymentType(String value) {
+    return 'Tipo de contrato: $value';
+  }
+
+  @override
+  String jobFunction(String value) {
+    return 'Função: $value';
+  }
+
+  @override
+  String jobIndustries(String value) {
+    return 'Setor: $value';
+  }
+
+  @override
+  String listingPhotoOf(int index, int count, String address) {
+    return 'Foto $index de $count de $address';
+  }
 }

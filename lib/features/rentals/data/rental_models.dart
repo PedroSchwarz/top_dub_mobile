@@ -25,6 +25,9 @@ abstract class Listing with _$Listing {
     double? deposit,
     String? availableFrom,
     String? photo,
+
+    /// Every photo of the property, full size, cover first.
+    @Default(<String>[]) List<String> photos,
     String? listedAt,
     double? lat,
     double? lon,

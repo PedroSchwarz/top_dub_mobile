@@ -50,6 +50,7 @@ void main() {
           failureDetail: null,
           onRetry: () {},
           onOpenUrl: (_) {},
+          onOpenJob: (_) {},
         ),
         JobTileSkeleton,
         'Searching job boards…',

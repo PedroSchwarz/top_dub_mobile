@@ -548,7 +548,7 @@
   "@jobsTitle": {
     "description": "Jobs app bar title"
   },
-  "jobsIdle": "Search LinkedIn and Jooble for jobs in Ireland.",
+  "jobsIdle": "Search LinkedIn for jobs in Ireland.",
   "@jobsIdle": {
     "description": "Initial state"
   },
@@ -731,7 +731,7 @@
       }
     }
   },
-  "openJob": "Opens in your browser",
+  "openJob": "Shows the full job details",
   "@openJob": {
     "description": "Semantics hint for a job tile"
   },
@@ -999,5 +999,85 @@
   "homeSectionEmpty": "Nothing here yet.",
   "@homeSectionEmpty": {
     "description": "Shown when a home section has no items"
+  },
+  "jobDetailLoading": "Loading job details…",
+  "@jobDetailLoading": {
+    "description": "Status while a job's full posting loads"
+  },
+  "jobRequirementsTitle": "Requirements",
+  "@jobRequirementsTitle": {
+    "description": "Job detail section heading"
+  },
+  "jobResponsibilitiesTitle": "Responsibilities",
+  "@jobResponsibilitiesTitle": {
+    "description": "Job detail section heading"
+  },
+  "previousPhoto": "Previous photo",
+  "@previousPhoto": {
+    "description": "Tooltip of the gallery's back button"
+  },
+  "nextPhoto": "Next photo",
+  "@nextPhoto": {
+    "description": "Tooltip of the gallery's forward button"
+  },
+  "openOnSite": "Open on {site}",
+  "@openOnSite": {
+    "description": "Button that opens the original job posting",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "jobSeniority": "Seniority: {value}",
+  "@jobSeniority": {
+    "description": "Job criterion from LinkedIn",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "jobEmploymentType": "Employment type: {value}",
+  "@jobEmploymentType": {
+    "description": "Job criterion from LinkedIn",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "jobFunction": "Function: {value}",
+  "@jobFunction": {
+    "description": "Job criterion from LinkedIn",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "jobIndustries": "Industry: {value}",
+  "@jobIndustries": {
+    "description": "Job criterion from LinkedIn",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "listingPhotoOf": "Photo {index} of {count} of {address}",
+  "@listingPhotoOf": {
+    "description": "Screen-reader label of one photo in a listing gallery",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
   }
 }

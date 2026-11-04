@@ -28,7 +28,7 @@ class JobTile extends StatelessWidget {
       if (salary != null && salary.isNotEmpty) (icon: Icons.payments_outlined, label: salary),
     ];
 
-    // One merged node: "title, company, meta…, Opens in your browser".
+    // One merged node: "title, company, meta…, Shows the full job details".
     return MergeSemantics(
       child: Semantics(
         button: true,
@@ -98,7 +98,7 @@ class JobTile extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   ExcludeSemantics(
-                    child: Icon(Icons.arrow_outward_rounded, size: AppSizes.iconMd, color: palette.textMuted),
+                    child: Icon(Icons.chevron_right_rounded, size: AppSizes.iconMd, color: palette.textMuted),
                   ),
                 ],
               ),

@@ -3,6 +3,7 @@ import 'package:top_dub/app/app_config.dart';
 import 'package:top_dub/core/network/api_client.dart';
 import 'package:top_dub/features/home/presentation/bloc/home_cubit.dart';
 import 'package:top_dub/features/jobs/data/jobs_repository.dart';
+import 'package:top_dub/features/jobs/presentation/bloc/job_detail_cubit.dart';
 import 'package:top_dub/features/jobs/presentation/bloc/jobs_search_bloc.dart';
 import 'package:top_dub/features/news/data/news_repository.dart';
 import 'package:top_dub/features/news/presentation/bloc/news_bloc.dart';
@@ -28,6 +29,7 @@ Future<void> setupLocator({required AppConfig config}) async {
     ..registerFactory<RentalsSearchBloc>(() => RentalsSearchBloc(repository: locator()))
     ..registerFactory<RentalDetailCubit>(() => RentalDetailCubit(repository: locator()))
     ..registerFactory<JobsSearchBloc>(() => JobsSearchBloc(repository: locator()))
+    ..registerFactoryParam<JobDetailCubit, String, void>((id, _) => JobDetailCubit(repository: locator(), id: id))
     ..registerFactory<NewsBloc>(() => NewsBloc(repository: locator()))
     ..registerFactory<PlacesBloc>(() => PlacesBloc(repository: locator()))
     ..registerFactory<HomeCubit>(() => HomeCubit(rentals: locator(), news: locator(), places: locator()));
