@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:top_dub/core/design_system/design_system.dart';
+import 'package:top_dub/core/ui/markdown_text.dart';
 import 'package:top_dub/core/ui/network_photo.dart';
 import 'package:top_dub/features/news/data/news_models.dart';
 import 'package:top_dub/features/news/presentation/widgets/news_labels.dart';
@@ -22,7 +23,10 @@ class ArticleCard extends StatelessWidget {
     final palette = context.palette;
     final text = context.textStyles;
     final image = article.image;
-    final summary = article.summary;
+    final summary = switch (article.summary) {
+      final s? => MarkdownText.plainText(s),
+      null => null,
+    };
     final published = article.publishedAt;
     final category = article.category;
 

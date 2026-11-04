@@ -3,6 +3,7 @@ import 'package:top_dub/core/design_system/design_system.dart';
 import 'package:top_dub/core/ui/breakpoints.dart';
 import 'package:top_dub/core/ui/form_layout.dart';
 import 'package:top_dub/core/ui/l10n_extensions.dart';
+import 'package:top_dub/core/ui/markdown_text.dart';
 import 'package:top_dub/features/rentals/data/rental_models.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/listing_facts.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/rental_card.dart';
@@ -123,7 +124,7 @@ class _MainColumn extends StatelessWidget {
         ],
         if (listing.description.isNotEmpty) ...[
           SectionHeader(l10n.descriptionTitle, style: text.titleMedium),
-          SelectableText(listing.description, style: text.bodyMedium?.copyWith(height: 1.6)),
+          MarkdownText(listing.description),
         ],
         if (listing.features.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
