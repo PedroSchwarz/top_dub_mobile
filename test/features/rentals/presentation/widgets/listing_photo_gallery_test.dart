@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:top_dub/features/rentals/presentation/widgets/listing_photo_gallery.dart';
 
@@ -20,6 +21,13 @@ void main() {
     expect(find.text('3 / 3'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Previous photo'));
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 3'), findsOneWidget);
+  });
+
+  testWidgets('swiping moves to the next photo and updates the counter', (tester) async {
+    await tester.pumpApp(const ListingPhotoGallery(photos: photos, address: 'Hanover Quay'), center: true);
+    await tester.fling(find.byType(CarouselView), const Offset(-300, 0), 1000);
     await tester.pumpAndSettle();
     expect(find.text('2 / 3'), findsOneWidget);
   });

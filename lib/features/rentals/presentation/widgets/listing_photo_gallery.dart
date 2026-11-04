@@ -19,21 +19,37 @@ class ListingPhotoGallery extends StatefulWidget {
 }
 
 class _ListingPhotoGalleryState extends State<ListingPhotoGallery> {
-  final _controller = PageController();
+  final _controller = CarouselController();
   int _index = 0;
 
   @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_syncIndex);
+  }
+
+  @override
   void dispose() {
-    _controller.dispose();
+    _controller
+      ..removeListener(_syncIndex)
+      ..dispose();
     super.dispose();
+  }
+
+  /// Each photo fills the viewport, so the current one is offset / width.
+  void _syncIndex() {
+    final position = _controller.position;
+    if (!position.hasViewportDimension || position.viewportDimension == 0) return;
+    final index = (position.pixels / position.viewportDimension).round().clamp(0, widget.photos.length - 1);
+    if (index != _index) setState(() => _index = index);
   }
 
   void _go(int index) {
     final duration = motion(context, AppMotion.slow);
     if (duration == Duration.zero) {
-      _controller.jumpToPage(index);
+      _controller.jumpTo(index * _controller.position.viewportDimension);
     } else {
-      _controller.animateToPage(index, duration: duration, curve: AppMotion.standard);
+      _controller.animateToItem(index, duration: duration, curve: AppMotion.standard);
     }
   }
 
@@ -50,15 +66,19 @@ class _ListingPhotoGalleryState extends State<ListingPhotoGallery> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            PageView.builder(
+            CarouselView.weighted(
               controller: _controller,
-              itemCount: count,
-              onPageChanged: (i) => setState(() => _index = i),
-              itemBuilder: (context, i) => ListingPhoto(
-                url: photos[i],
-                semanticLabel: count == 1
-                    ? l10n.listingPhoto(widget.address)
-                    : l10n.listingPhotoOf(i + 1, count, widget.address),
+              enableSplash: false,
+              itemSnapping: true,
+              flexWeights: [1],
+              children: List.generate(
+                count,
+                (i) => ListingPhoto(
+                  url: photos[i],
+                  semanticLabel: count == 1
+                      ? l10n.listingPhoto(widget.address)
+                      : l10n.listingPhotoOf(i + 1, count, widget.address),
+                ),
               ),
             ),
             if (count > 1) ...[
